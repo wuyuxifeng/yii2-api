@@ -64,11 +64,16 @@ ksort($params);
     <?php endforeach?>
 </table>
 <h3>返回结果示例JSON</h3>
-<div>
-    <div class=well >
-    <?=$class->returnJson()?>
-    </div>
-</div>
+<pre><code  id=well ><?=$class->returnJson()?></code></pre>
+ 
 <style>
 h3{color:green}
 </style>
+ 
+<script>
+$(function(){
+    var json=<?=$class->returnJson()?>; 
+    var str = JSON.stringify(json, undefined, 2);
+    document.getElementById('well').innerHTML = str; 
+}) 
+</script> 

@@ -42,7 +42,6 @@ class Module extends \yii\base\Module implements BootstrapInterface{
     public $defaultVersion  ='v1';
     public $responseClass   ='wuyuxifeng\api\Response';
     public $authClass       ='wuyuxifeng\api\Auth';
-    public $userClass       ='wuyuxifeng\api\User';
     public $debug           =true;
 
     public $overviewHtml    ='index';

@@ -51,9 +51,16 @@ ksort($params);
 <button class='btn btn-primary btnstart'>执行请求</button>
 
 <h3 class=returnx >执行结果 </h3>
-<div class=well id="return">...</div>
- 
+<pre><code id="return">...</code></pre>
 
+<div class=returnurl >
+    <h3>访问的Url </h3>
+    <div class="well well-returnurl">
+        ...
+    </div>
+</div>
+
+ 
 <script>
 $(function(){
     $('.btnstart').click(function(){
@@ -77,12 +84,17 @@ $(function(){
                 $('.returnx label').remove();     
                 $('.returnx').append('<label class="label label-warning" title="耗时">'+ret.time+'s </label>');
                 $('#return').html('请求链接:<a href='+ret.reqUrl+' target=_blank > '+ret.reqUrl+'</a><br><br>'+ret.return);
+
+            
+                var str = JSON.stringify(ret.returnJson, undefined, 2);       
+                $('#return').html(str);
+
+                $('.well-returnurl').html("<a href='"+ret.reqUrl+"' target=_blank >"+ret.reqUrl+"</a>");
             },
             error:function(ret){
                 console.log(ret)
                 $('.returnx label').remove();     
-                //$('.returnx').append('<label class="label label-warning" title="耗时">'+ret.responseText+'s </label>');
-                $('#return').html(ret.responseText);
+                $('#return').html(ret.responseText); 
             }
         });
     })

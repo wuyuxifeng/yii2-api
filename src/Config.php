@@ -10,6 +10,7 @@ class Config extends Component{
 
     public static function getActiveGroupCfg(){
         $v=Yii::$app->request->get('v','v1');
+       
         return Yii::$app->controller->module->apiConfig[$v]; 
     }
     public static function getAllList(){
@@ -23,6 +24,7 @@ class Config extends Component{
     public static function getActiveGroupList(){
         $g=Yii::$app->request->get('g');
         $list=Config::getActiveGroupCfg();
+       
         $gname=$list[$g]?:$g;
         unset($list[$g]);
         foreach($list as $method=>$params){
