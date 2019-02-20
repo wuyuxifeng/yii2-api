@@ -8,8 +8,7 @@
             "name": "frank",
             "email": "wuyuxifeng@foxmail.com"
         }
-    ],
- 
+    ], 
     "require": {      
         "yiisoft/yii2": "~2.0.0"
     },

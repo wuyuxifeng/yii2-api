@@ -19,15 +19,22 @@ php composer.phar require --prefer-dist wuyuxifeng/yii2-api
 
 oschina : http://git.oschina.net/wuyuxifeng/yii2-api
 
+packagist.org : https://packagist.org/packages/wuyuxifeng/yii2-api
+
 配置
 
+`
 'modules'=>[
-    'api'=>[
+    'myapi'=>[
         'class'=>'wuyuxifeng\api\Module',
         'apiConfig'=>require(__DIR__ . '/apiConfig.php'),			 
     ]
 ],
-'bootstrap' => ['api'], 	
+'bootstrap' => ['myapi'], 	
+`
+
+myapi是module的名字,请自定义
+接口文档 请访问  http://domain/myapi/doc
 
 
 配置选项
