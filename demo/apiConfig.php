@@ -20,11 +20,7 @@ return [
     ],
     'v2'=>[		   
         'user'=>'用户',     
-        'user.get'=>['class'=>'wuyuxifeng\demo\v2\user\Get','auth'=>true], 
-
-        'user.get'=>['class'=>'pc\api\v1\user\Get','auth'=>true],
-        'user.get.2'=>['class'=>'pc\api\v1\UserGet'],
-        'user.get.3'=>['class'=>'pc\api\V1_UserGet'],
+        'user.get'=>['class'=>'wuyuxifeng\demo\v2\user\Get','auth'=>true],  
     ],
     'v3'=>[		        
         'user.zget_basic'=>['class'=>'y3721\api\user\GetBasic','auth'=>true],

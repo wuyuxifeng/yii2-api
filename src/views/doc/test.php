@@ -31,15 +31,13 @@ ksort($params);
         <th>输入值</th>
         <th>数据类型</th>
         <th>验证条件</th>
-        <th>描述</th>
-     
-    </tr>
-    
+        <th>描述</th>     
+    </tr>    
     <?php foreach($params as $field=>$val):?>
     <tr class=tr-field >   
         <td class='field'><code><?=$field?></code></td>
         <td>
-            <input type="text" style='width:100%' placeholder="<?=$val['demo']?>" class=input >
+            <input type="text" style='width:100%' class=input >
         </td>
         <td><?=$val['type']?:'string'?></td>
         <td><?=join(',',(array)$val['validate'])?></td>

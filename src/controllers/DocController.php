@@ -55,7 +55,7 @@ class DocController extends \yii\web\Controller{
         return $this->title($method.'接口的详情')->render($view,[            
             'class'=>$info['class'],
             'method'=>$method,
-            'apiUrl'=>Yii::$app->request->hostInfo .Url::to(['index/index','v'=>'v1','method'=>$method]),
+            'apiUrl'=>Yii::$app->request->hostInfo .Url::to(['index/index','v'=>$this->getNowv(),'method'=>$method]),
             'v'=>$this->getNowv(),
             'gname'=>$info['gname'],
             'g'=>$g,
