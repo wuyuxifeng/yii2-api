@@ -1,0 +1,109 @@
+<?php
+namespace wuyuxifeng\api;
+use yii;
+use yii\base\Component;
+/**
+ * 处理 apis 配置的类
+ */
+class Config extends Component{ 
+    public $apis=[];
+
+    public static function getActiveGroupCfg(){
+        $v=Yii::$app->request->get('v','v1');
+        return Yii::$app->controller->module->apiConfig[$v]; 
+    }
+    public static function getAllList(){
+        $list=Config::getActiveGroupCfg();
+        foreach($list as $method=>$params){
+            list($group)=explode('.',$method);
+            $groups[$group]=$list[$group]?:$group;
+        }    
+        return $groups;
+    }
+    public static function getActiveGroupList(){
+        $g=Yii::$app->request->get('g');
+        $list=Config::getActiveGroupCfg();
+        $gname=$list[$g]?:$g;
+        unset($list[$g]);
+        foreach($list as $method=>$params){
+            list($group)=explode('.',$method);
+            if($group!=$g){
+                unset($list[$method]);
+            }           
+        }
+        $nlist=[];
+        foreach($list as $method=>$params){
+            if(is_string($params)){
+                $nlist[$method]=[
+                    'class'=>$params
+                ];
+            }else{
+                $nlist[$method]=$params;
+            }
+           
+            try{         
+                $class=Yii::createObject($nlist[$method]);              
+            }catch(\Exception $e){
+                $nlist[$method]['apiDescription']=$e->getMessage();
+                $nlist[$method]['verbs']='null';
+                continue;
+            }         
+            $nlist[$method]['apiDescription']=$class->apiDescription;
+            $nlist[$method]['verbs']=strtoupper($class->verbs);
+        }
+      
+        return [
+            'list'=>$nlist,
+            'gname'=>$gname
+        ];
+    }
+
+    public static function getMethodInfo(){
+        $method=Yii::$app->request->get('method');
+        $v=Yii::$app->request->get('v','v1');
+        $glist=Config::getActiveGroupCfg();
+        list($group)=explode('.',$method);
+        $gname=$glist[$group]?:$group;      
+
+        $methodConfig=$glist[$method];
+        try{
+            $class=Yii::createObject($methodConfig);
+        }catch(\Exception $e){
+            echo $e->getMessage();
+            die;
+        }   
+       
+        return [
+            'gname'=>$gname,
+            'class'=>$class
+        ];
+    }
+ 
+    /**
+     * 获取全部的版本集合
+     *
+     * @return array
+     */
+    public static function getAllVersions(){
+        $all=Yii::$app->controller->module->apiConfig;
+        return array_keys($all);        
+    }
+
+    /**
+     * 获取全部的groupname 集合
+     *
+     * @return void
+     */
+    static function getGnames(){
+        $all=Yii::$app->controller->module->apiConfig;
+        $groups=[];
+        foreach($all as $v=>$methods){
+            foreach($methods as $method=>$params){
+                list($g)=explode(".",$method);
+                $groups[$g]=$methods[$method]?:$g;
+            }
+        }
+        
+        //dump($groups);
+    }
+}

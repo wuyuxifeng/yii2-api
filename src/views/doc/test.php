@@ -1,0 +1,94 @@
+<?php
+$params=$class->params();
+if($class->auth){
+    $params['token']=[
+        'field'=>'token',
+        'type'=>'string',
+        'validate'=>'required',
+        'description'=>'登陆颁发的token',
+    ];
+}
+ksort($params);
+?>
+
+<ol class="breadcrumb">
+  <li><i class='glyphicon glyphicon-home'></i> <a href="<?=\yii\helpers\Url::to(['doc/index'])?>">Overview</a></li>
+  <li><a href="#"><?=$v?></a></li>
+  <li><a href="<?=\yii\helpers\Url::to(['doc/group','g'=>$g,'v'=>$v])?>"><?=$gname?></a></li>
+  <li><a href="<?=\yii\helpers\Url::to(['doc/info','g'=>$g,'v'=>$v,'method'=>$method])?>"><?=$class->apiDescription?></a></li>
+  <li class="active">测试 <?=$method?></li>
+</ol>
+
+<h3>支持请求动作</h3>
+<p><?=join(',',(array)$class->verbs)?>   
+</p>
+<h3>请求地址</h3>
+<p class=apiurl ><?=$apiUrl?></p>
+<h3>输入参数</h3>
+<table class="table table-striped table-bordered "  >
+    <tr>
+        <th>字段</th>
+        <th>输入值</th>
+        <th>数据类型</th>
+        <th>验证条件</th>
+        <th>描述</th>
+     
+    </tr>
+    
+    <?php foreach($params as $field=>$val):?>
+    <tr class=tr-field >   
+        <td class='field'><code><?=$field?></code></td>
+        <td>
+            <input type="text" style='width:100%' placeholder="<?=$val['demo']?>" class=input >
+        </td>
+        <td><?=$val['type']?:'string'?></td>
+        <td><?=join(',',(array)$val['validate'])?></td>
+        <td><?=$val['description']?></td> 
+    </tr>
+    <?php endforeach?>
+</table>
+
+<button class='btn btn-primary btnstart'>执行请求</button>
+
+<h3 class=returnx >执行结果 </h3>
+<div class=well id="return">...</div>
+ 
+
+<script>
+$(function(){
+    $('.btnstart').click(function(){
+        var data={};
+        $('.tr-field').each(function(k,v){
+            var field=$(v).find('.field').text();
+            data[field]=$(v).find('.input').val();
+        });
+        var apiurl=$('.apiurl').text(); 
+        var method='<?=$method?>';
+        var verbs='<?=$verbs?>';
+        $('.returnx label').remove();   
+  
+        $.ajax({
+            url:'<?=\yii\helpers\Url::to(["doc/dotest"])?>',
+            type:'post',
+            data:{
+                data,apiurl,verbs        
+            },
+            success:function(ret){
+                $('.returnx label').remove();     
+                $('.returnx').append('<label class="label label-warning" title="耗时">'+ret.time+'s </label>');
+                $('#return').html('请求链接:<a href='+ret.reqUrl+' target=_blank > '+ret.reqUrl+'</a><br><br>'+ret.return);
+            },
+            error:function(ret){
+                console.log(ret)
+                $('.returnx label').remove();     
+                //$('.returnx').append('<label class="label label-warning" title="耗时">'+ret.responseText+'s </label>');
+                $('#return').html(ret.responseText);
+            }
+        });
+    })
+});
+</script>
+
+<style>
+.label{font-size:12px}
+</style>

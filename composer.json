@@ -1,0 +1,22 @@
+{
+    "name": "wuyuxifeng/yii2-api",
+    "description": "基于yii2的 restful 组件",
+    "type": "yii2-extension",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "frank",
+            "email": "wuyuxifeng@foxmail.com"
+        }
+    ],
+ 
+    "require": {      
+        "yiisoft/yii2": "~2.0.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "wuyuxifeng\\api\\": "src/",
+            "wuyuxifeng\\demo\\": "demo/"
+        }
+    }
+}
