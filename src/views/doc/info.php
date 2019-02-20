@@ -16,18 +16,16 @@ ksort($params);
   <li><a href="<?=\yii\helpers\Url::to(['doc/group','g'=>$g,'v'=>$v])?>"><?=$gname?></a></li>
   <li class="active"><?=$class->apiDescription?> <?=$method?></li>
 </ol>
- 
-    <a href="<?=\yii\helpers\Url::to(['doc/test','method'=>$method,'g'=>$g,'v'=>$v])?>" class='btn btn-primary '>测试工具</a>
-
-<h3>支持请求动作</h3>
-<p><?=$class->verbs?>
-
-</p>
 
 
 
 <h3>请求地址</h3>
-<p class=apiurl ><?=$apiUrl?></p>
+<p class=apiurl ><label class="label label-warning"><?=$class->verbs?></label> <?=$apiUrl?> 
+ 
+<a href="<?=\yii\helpers\Url::to(['doc/test','method'=>$method,'g'=>$g,'v'=>$v])?>" class='btn btn-success btn-xs'>测试工具>></a>
+
+ 
+</p>
 <h3>输入参数</h3>
 <table class="table table-striped table-bordered table-condensed">
     <tr>
@@ -66,9 +64,6 @@ ksort($params);
 <h3>返回结果示例JSON</h3>
 <pre><code  id=well ><?=$class->returnJson()?></code></pre>
  
-<style>
-h3{color:green}
-</style>
  
 <script>
 $(function(){

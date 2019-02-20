@@ -105,5 +105,6 @@ body {
   display: inline-block;
   border-radius: 50%;
 }
-h3{color:green}
+h3x{color:#fff; background-color:#428bca;padding: 10px 5px; font-size:16px; font-weight:bold; }
+h3{border-left:5px solid #00aeff; text-indent:10px;font-size:15px; font-weight:bold; color:#555}
 </style>

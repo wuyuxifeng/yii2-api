@@ -18,12 +18,12 @@ ksort($params);
   <li><a href="<?=\yii\helpers\Url::to(['doc/info','g'=>$g,'v'=>$v,'method'=>$method])?>"><?=$class->apiDescription?></a></li>
   <li class="active">测试 <?=$method?></li>
 </ol>
-
-<h3>支持请求动作</h3>
-<p><?=join(',',(array)$class->verbs)?>   
-</p>
+ 
 <h3>请求地址</h3>
-<p class=apiurl ><?=$apiUrl?></p>
+<p>
+    <label class='label label-warning'><?=$class->verbs?></label>
+    <span class="apiurl"><?=$apiUrl?></span>
+</p> 
 <h3>输入参数</h3>
 <table class="table table-striped table-bordered "  >
     <tr>
@@ -48,7 +48,7 @@ ksort($params);
     <?php endforeach?>
 </table>
 
-<button class='btn btn-primary btnstart'>执行请求</button>
+<button class='btn btn-success btnstart'>执行请求</button>
 
 <h3 class=returnx >执行结果 </h3>
 <pre><code id="return">...</code></pre>
