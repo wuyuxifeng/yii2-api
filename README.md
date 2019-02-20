@@ -58,3 +58,22 @@ demo 访问 http://api.zzpan.net/api/doc
 - responseClass： 响应的处理类
 - authClass：    认证处理的类
 
+### api配置文件
+```
+// apiConfig.php
+return [    
+    'v1'=>[		    
+        'user'      => '用户',  //key 不含有.符号的，用来分类
+        'user.get'  => ['class'=>'wuyuxifeng\demo\v1\user\Get','auth'=>true], 
+        'user.get2' => 'wuyuxifeng\demo\v1\user\Get', //等同['class'=>'wuyuxifeng\demo\v1\user\Get']
+        'user.get3' => wuyuxifeng\demo\v1\user\Get::class,  
+    ]
+];
+```
+每个接口都有如下选项：
+
+- class 类的路径
+- auth 是否需要登陆认证
+- apiDescription 接口的描述
+- verbs 支持的请求的动作，默认是 GET,POST
+- [自定义的属性]，每个接口中的 public属性也可以在这里配置
