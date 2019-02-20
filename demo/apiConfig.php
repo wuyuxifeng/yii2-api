@@ -5,7 +5,7 @@ return [
         'user.get'=>['class'=>'wuyuxifeng\demo\v1\user\Get','auth'=>true], 
 
         'user.xcx.decode'=>'wuyuxifeng\demo\v1\user\Decode',        
-        'user.login'=>'wuyuxifeng\demo\v1\user\Login',
+        'user.login'=>\wuyuxifeng\demo\v1\user\Login::class,
  
 
  
