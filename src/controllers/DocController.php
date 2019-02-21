@@ -34,7 +34,8 @@ class DocController extends \yii\web\Controller{
         return $this->title('首页')->render($this->module->overviewHtml);
     }
     function actionGroup(){       
-        $list=Config::getActiveGroupList() ;
+        $list=Config::getActiveGroupList();
+        
         $g=Yii::$app->request->get('g');  
         return $this->title($list['gname'].' 相关接口')->render('group',[
             'list'=>$list,

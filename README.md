@@ -34,10 +34,11 @@ packagist.org : https://packagist.org/packages/wuyuxifeng/yii2-api
         'class'=>'wuyuxifeng\api\Module',
         'apiConfig'=>require(__DIR__ . '/apiConfig.php'),    		
         'defaultVersion'=>'v1' ,
-        'responseClass'=>'' ,
-        'overviewHtml'=>'' ,
-        'authClass'=>'' ,
-        'docTitle：'=>'' ,
+        'responseClass'=>'wuyuxifeng\api\Response' ,
+        'overviewHtml'=>'index' ,
+        'authType'=>'query,bearer',
+        'docTitle：'=>'接口文档中心' ,
+        'builtInAuthTypes'=>[]
     ]
 ],
 'bootstrap' => ['myapi'], 	
@@ -57,7 +58,21 @@ demo 访问 http://api.zzpan.net/api/doc
 - overviewHtml： 文档页面overview的模板
 - docTitle：     文档中心的标题
 - responseClass： 响应的处理类
-- authClass：    认证处理的类
+- authType：    Token认证处理类型配置,多个使用逗号分隔,eg:'query,bearer'. 现支持下面几种认证方式:
+    - Query: 请求参数中认证，即把token放在地址中 http://server.example.com/apiurl?token=token
+    - Header:  http请求头 X-Api-Key:token , 下面是http协议的请求示例：
+    ```
+    GET /apiurl HTTP/1.1
+    Host: server.example.com
+    X-Api-Key: token
+    ```
+    - Bearer：http请求头 Authorization ,下面是http协议的请求示例：
+    ```
+    GET /apiurl HTTP/1.1
+    Host: server.example.com
+    Authorization: Bearer token
+    ```
+- builtInAuthTypes 认证类型的集合，可使用的认证过滤器参阅 \yii\filters\auth
 
 ### api配置文件
 ```
@@ -68,6 +83,11 @@ return [
         'user.get'  => ['class'=>'wuyuxifeng\demo\v1\user\Get','auth'=>true], 
         'user.get2' => 'wuyuxifeng\demo\v1\user\Get', //等同['class'=>'wuyuxifeng\demo\v1\user\Get']
         'user.get3' => \wuyuxifeng\demo\v1\user\Get::class,  
+    ],
+    'v2=>[
+        'user'      =>'用户',
+        'user.get' => \wuyuxifeng\demo\v2\user\Get::class,  
+        //.....
     ]
 ];
 ```
@@ -101,7 +121,7 @@ params() 示例如下：
 ```
 function params(){
     return [
-        'myfield'=>['type'=>'string','validate'=>'required,number','demo'=>'123','description'=>'描述'],
+        'myfield'=>['type'=>'string','validate'=>'required,number,in:1|2|3','demo'=>'123','description'=>'描述'],
     ];
 }
 ```

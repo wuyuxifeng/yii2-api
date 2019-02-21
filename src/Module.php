@@ -28,27 +28,47 @@ class Module extends \yii\base\Module implements BootstrapInterface{
      */ 
     public $apiConfig=[];
 
-    /**
-     * 默认的路由
-     *
-     * @var string
-     */
-    public $defaultRoute    = 'index';
+
     /**
      * 默认的版本号
      *
      * @var string
      */
     public $defaultVersion  ='v1';
-    public $responseClass   ='wuyuxifeng\api\Response';
-    public $authClass       ='wuyuxifeng\api\Auth';
+
+    public $responseClass   ='wuyuxifeng\api\Response'; 
+
+    public $authClass       =['class'=>'yii\filters\auth\QueryParamAuth','tokenParam'=>'token'];
+
     public $debug           =true;
 
     public $overviewHtml    ='index';
+
     public $docTitle="接口文档中心";
  
-    
+    /**
+     * 认证的的方式 多个用逗号分隔 eg:Query,Basic
+     *
+     * @var string
+     */
+    public $authType='query,bearer';
 
+    /**
+     * token认证的集合，可使用的认证过滤器参阅 \yii\filters\auth
+     *
+     * @var array
+     */
+    public $builtInAuthTypes=[
+        'query'=>['class'=>'yii\filters\auth\QueryParamAuth','tokenParam'=>'token'],
+        'header'=>'yii\filters\auth\HttpHeaderAuth',
+        'bearer'=>'yii\filters\auth\HttpBearerAuth', 
+        //'basic'=>'yii\filters\auth\HttpBasicAuth',
+    ];
+    /**
+     *
+     * @inheritdoc
+     */
+    public $defaultRoute    = 'index';
     /**  
      * @inheritdoc
      */
@@ -85,11 +105,7 @@ class Module extends \yii\base\Module implements BootstrapInterface{
     }  
 
  
-    private $_urlManager;
-    public function getUrlManager(){
-        if($this->_urlManager) return $this->_urlManager;
-        $this->_urlManager=Yii::createObject($this->urlManagerClass);
-    }
+ 
 
     private $_response;
     public function getResponse(){
@@ -98,11 +114,6 @@ class Module extends \yii\base\Module implements BootstrapInterface{
         return $this->_response;
     }
 
-    private $_auth;
-    public function getAuth(){
-        if($this->_auth) return $this->_auth;
-        $this->_auth=Yii::createObject($this->authClass);
-        return $this->_auth;
-    }
+ 
  
 }

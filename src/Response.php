@@ -30,8 +30,8 @@ class Response extends Component {
      * @param [type] $e
      * @return void
      */
-    public function renderException($e){    
-        return $this->renderJson($e->getMessage(),$e->getCode()?:500);
+    public function renderException($e,$code=500){    
+        return $this->renderJson($e->getMessage(),$e->getCode()?:$code);
     }
     /**
      * 成功的输出

@@ -34,7 +34,7 @@
             <li>required: 必填</li>
             <li>trim: 清空输出参数的前后空格</li>
             <li>number: 数字</li>
-            <li>boolean: 布尔验证</li>
+            <li>boolean: 布尔验证, 请传入 1或者0</li>
             <li>date: 日期格式</li>
             <li>email: 邮箱地址</li>
             <li>url: url地址</li>

@@ -1,6 +1,7 @@
 <?php 
 namespace wuyuxifeng\demo\v1\user;
  
+use yii;
 use yii\helpers\Inflector;
 use yii\validators\RequiredValidator;
 use yii\validators\Validator;
@@ -27,6 +28,8 @@ class Get extends \wuyuxifeng\api\IApi{
      * @return string loginLog[].date 登陆的时间
      */
     function handle($params){   
+
+     
         return [
             'uid'=>123,
             'username'=>'frank',

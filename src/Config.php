@@ -44,7 +44,8 @@ class Config extends Component{
             }
            
             try{         
-                $class=Yii::createObject($nlist[$method]);              
+                $class=Yii::createObject($nlist[$method]);   
+                $nlist[$method]['instance']=$class;           
             }catch(\Exception $e){
                 $nlist[$method]['apiDescription']=$e->getMessage();
                 $nlist[$method]['verbs']='null';

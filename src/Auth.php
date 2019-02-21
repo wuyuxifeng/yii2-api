@@ -17,11 +17,11 @@ class Auth extends Component {
      * @return void
      */
     function findIdentityByAccessToken(){
-        $token=Yii::$app->request->get('token');
+        $token=$_REQUEST['token'];
         if(empty($token)) throw new InvalidApiException('请传入token');
         $this->_identity=Yii::$app->user->loginByAccessToken($token);       
         if(empty($this->_identity)){
-            throw new InvalidApiException('无效的token');
+            throw new InvalidApiException('无效的token',401);
         }
         return $this->_identity;
     }

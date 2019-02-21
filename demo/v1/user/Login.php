@@ -7,9 +7,7 @@ use yii\validators\Validator;
 use yii\base\DynamicModel;
 
 class Login extends \wuyuxifeng\api\IApi{  
-    public $apiDescription = "手机登陆";    
- 
-  
+    public $apiDescription = "手机登陆,颁发Token";     
 
     function params(){
         return [           

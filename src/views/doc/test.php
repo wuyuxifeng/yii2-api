@@ -32,6 +32,7 @@ ksort($params);
         <th>数据类型</th>
         <th>验证条件</th>
         <th>描述</th>     
+        <th>示例值</th>     
     </tr>    
     <?php foreach($params as $field=>$val):?>
     <tr class=tr-field >   
@@ -42,6 +43,7 @@ ksort($params);
         <td><?=$val['type']?:'string'?></td>
         <td><?=join(',',(array)$val['validate'])?></td>
         <td><?=$val['description']?></td> 
+        <td><?=$val['demo']?></td> 
     </tr>
     <?php endforeach?>
 </table>

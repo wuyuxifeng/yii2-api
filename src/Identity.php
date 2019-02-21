@@ -40,7 +40,7 @@ class Identity implements \yii\web\IdentityInterface{
      * @inheritdoc,获取该认证实例表示的用户的ID。
      */
     public function getId(){
-        return $this->id;
+        return 123;
     }
 
     /**

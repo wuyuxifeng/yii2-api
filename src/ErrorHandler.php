@@ -1,6 +1,7 @@
 <?php
 namespace wuyuxifeng\api;
 use yii;
+use yii\web\UnauthorizedHttpException;
 use wuyuxifeng\api\exception\Exception;
 use wuyuxifeng\api\exception\InvalidApiException;
  
@@ -14,11 +15,11 @@ class ErrorHandler extends \yii\web\ErrorHandler
      */
     protected function renderException($e){
         $res=Yii::$app->controller->module->getResponse(); 
-        if($e instanceof Exception){
-            echo $res->renderException($e);
-        }else{
-            echo $res->renderException($e);
-        }     
+        $code=500;
+        if($e instanceof UnauthorizedHttpException){
+            $code=401;
+        } 
+        echo $res->renderException($e,$code);  
         exit;
     }
 }
