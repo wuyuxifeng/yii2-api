@@ -27,25 +27,22 @@ class Module extends \yii\base\Module implements BootstrapInterface{
      * @var array
      */ 
     public $apiConfig=[];
-
-
     /**
      * 默认的版本号
      *
      * @var string
      */
     public $defaultVersion  ='v1';
-
-    public $responseClass   ='wuyuxifeng\api\Response'; 
-
-    public $authClass       =['class'=>'yii\filters\auth\QueryParamAuth','tokenParam'=>'token'];
-
-    public $debug           =true;
-
+    //响应处理类
+    public $responseClass       ='wuyuxifeng\api\Response'; 
+    //错误处理类
+    public $errorHandlerClass   ='wuyuxifeng\api\ErrorHandler';    
+    
+    //文档中心的 首页的模板
     public $overviewHtml    ='index';
 
+    //文档中心的标题
     public $docTitle="接口文档中心";
-
  
     /**
      * 认证的的方式 多个用逗号分隔 eg:Query,Basic
@@ -109,7 +106,7 @@ class Module extends \yii\base\Module implements BootstrapInterface{
  
 
     private $_response;
-    public function getResponse(){
+    public function getResponse(){  
         if($this->_response) return $this->_response;
         $this->_response=Yii::createObject($this->responseClass);
         return $this->_response;

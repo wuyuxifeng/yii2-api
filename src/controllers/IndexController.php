@@ -22,8 +22,10 @@ class IndexController extends \yii\base\Controller{
 	 * @return void
 	 */
 	function init(){
-		$this->layout=false;			
-		$handler=new ErrorHandler();
+		 
+		$this->layout=false;	
+		
+		$handler=Yii::createObject($this->module->errorHandlerClass);	 
 		$handler->register();	
 
 		$method=Yii::$app->request->get('method',null);		
@@ -59,6 +61,7 @@ class IndexController extends \yii\base\Controller{
 	 * @return void
 	 */
 	function actionIndex(){ 
+	 
 		$return=$this->clazz->prepareCheck(); 	 
 		$return=$this->clazz->handle($this->clazz->attributes); 	 
 		echo $this->module->getResponse()->renderSuccess($return); 	 

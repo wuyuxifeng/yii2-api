@@ -1,14 +1,17 @@
 
+### 这是一个基于yii2的restful接口组织方案，自动生成在线文档供前端工程师阅读
+
 这是一个非严格的restful风格的文档，输出格式仅支持json,请求动作只支持GET和POST.
 
 ### 特性
-
+- module的方式发布，无侵入
 - 接口显式声明
 - 接口版本管理
 - 基于yii2 自身的 validator 
 - 自动生成接口文档
 - 在线测试工具
-- 自由灵活的配置，关键类都可以自定义实现
+- 关键字搜索相关接口
+- 自由灵活的配置，关键类可以自定义替换
 
 
 
@@ -36,9 +39,8 @@ packagist.org : https://packagist.org/packages/wuyuxifeng/yii2-api
         'defaultVersion'=>'v1' ,
         'responseClass'=>'wuyuxifeng\api\Response' ,
         'overviewHtml'=>'index' ,
-        'authType'=>'query,bearer',
-        'docTitle：'=>'接口文档中心' ,
-        'builtInAuthTypes'=>[]
+        'authType'=>'query,bearer,header',
+        'docTitle：'=>'接口文档中心' , 
     ]
 ],
 'bootstrap' => ['myapi'], 	

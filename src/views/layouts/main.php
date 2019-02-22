@@ -37,7 +37,7 @@ $nowv=Yii::$app->request->get('v',$defaultVersion);
         <div id="navbar" class="navbar-collapse collapse">
           <ul class="nav navbar-nav navbar-right">
             <li><a href="#">Dashboard</a></li>
-            <li><a href="#">Settings</a></li>
+            <li><a href="https://gitee.com/wuyuxifeng/yii2-api" target=_blank >Help?</a></li>
  
             <li>  
                 <select name="" id="vc" style='margin:15px 10px 0 20px' >

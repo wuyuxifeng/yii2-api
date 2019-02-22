@@ -13,6 +13,11 @@ class Config extends Component{
        
         return Yii::$app->controller->module->apiConfig[$v]; 
     }
+    /**
+     * 获取全部的goups
+     *
+     * @return void
+     */
     public static function getAllList(){
         $list=Config::getActiveGroupCfg();
         foreach($list as $method=>$params){
@@ -21,6 +26,11 @@ class Config extends Component{
         }    
         return $groups;
     }
+    /**
+     * 获取活动版本的group 信息
+     *
+     * @return void
+     */
     public static function getActiveGroupList(){
         $g=Yii::$app->request->get('g');
         $list=Config::getActiveGroupCfg();
@@ -61,6 +71,11 @@ class Config extends Component{
         ];
     }
 
+    /**
+     * 获取方法的详情
+     *
+     * @return void
+     */
     public static function getMethodInfo(){
         $method=Yii::$app->request->get('method');
         $v=Yii::$app->request->get('v','v1');

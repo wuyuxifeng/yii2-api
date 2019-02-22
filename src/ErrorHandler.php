@@ -14,6 +14,9 @@ class ErrorHandler extends \yii\web\ErrorHandler
      * @return void
      */
     protected function renderException($e){
+        if(Yii::$app->controller===null){
+            echo $e->getMessage();die;
+        }
         $res=Yii::$app->controller->module->getResponse(); 
         $code=500;
         if($e instanceof UnauthorizedHttpException){
