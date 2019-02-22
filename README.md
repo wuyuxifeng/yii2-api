@@ -36,11 +36,6 @@ packagist.org : https://packagist.org/packages/wuyuxifeng/yii2-api
     'myapi'=>[
         'class'=>'wuyuxifeng\api\Module',
         'apiConfig'=>require(__DIR__ . '/apiConfig.php'),    		
-        'defaultVersion'=>'v1' ,
-        'responseClass'=>'wuyuxifeng\api\Response' ,
-        'overviewHtml'=>'index' ,
-        'authType'=>'query,bearer,header',
-        'docTitle：'=>'接口文档中心' , 
     ]
 ],
 'bootstrap' => ['myapi'], 	
@@ -76,7 +71,7 @@ demo 访问 http://api.zzpan.net/api/doc
     ```
 - builtInAuthTypes：认证类型的集合，可使用的认证过滤器参阅 \yii\filters\auth
 
-### api配置文件
+### api配置
 ```
 // apiConfig.php
 return [    
