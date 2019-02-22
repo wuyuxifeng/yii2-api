@@ -154,4 +154,4 @@ function params(){
 
 <p><img width="650" src="./docs/1.jpg"></p>
 <p><img width="650" src="./docs/2.jpg"></p>
-<p><img   src="./docs/3.jpg"></p>
+<p><img width="250"   src="./docs/3.jpg"></p>
