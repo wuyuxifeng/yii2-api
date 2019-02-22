@@ -26,9 +26,12 @@ class Identity implements \yii\web\IdentityInterface{
      */
     public static function findIdentityByAccessToken($token, $type = null){
         if(empty($token)){
-            throw new \Exception('无效登陆，请重新登陆',401);
+            throw new \Exception('请传入token');
         }
-        list($uid,$time,$sign)=explode('-',$token);
+        $as=list($uid,$time,$sign)=explode('-',$token);
+        if(count($as)!=3){
+            throw new \Exception('无效的token');
+        }
         if((time()-$time)>3600*24*7){
             throw new \Exception('会话超时 请登陆',401);
         }

@@ -1,3 +1,4 @@
+<?php use yii\helpers\Url;?>
 <ol class="breadcrumb">
   <li><i class='glyphicon glyphicon-home'></i> <a href="<?=\yii\helpers\Url::to(['doc/index'])?>">Overview</a></li>
   <li class="active"><?=Yii::$app->controller->title?> , 相关接口 <?=$count?> 个</li>
@@ -21,10 +22,10 @@
         <td><?=$item['verbs']?></td>
         <td><?=$item['auth']?'true':'false'?></td>
         <td>
-            <a href="">测试</a> |
-            <a href="">详细参数</a> |
-            <a href="">返回字段</a> |
-            <a href="">示例结果</a> 
+            <a href="<?=Url::to(['doc/test','method'=>$item['method'],'v'=>$item['v'],'g'=>$item['g']])?>">测试</a> |
+            <a href="<?=Url::to(['doc/info','method'=>$item['method'],'v'=>$item['v'],'g'=>$item['g']])?>#params">详细参数</a> |
+            <a href="<?=Url::to(['doc/info','method'=>$item['method'],'v'=>$item['v'],'g'=>$item['g']])?>#return">返回字段</a> |
+            <a href="<?=Url::to(['doc/info','method'=>$item['method'],'v'=>$item['v'],'g'=>$item['g']])?>#demo">示例结果</a>  
         </td>
     </tr>
     <?php endforeach?>

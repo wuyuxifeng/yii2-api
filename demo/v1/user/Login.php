@@ -11,7 +11,7 @@ class Login extends \wuyuxifeng\api\IApi{
         return [           
             'phone' => ['type'=>'string','validate'=>'required,number','description'=>'手机号','default'=>'','demo'=>'15996316989'], 
             
-            'code' => ['validate'=>'required','description'=>'验证码','default'=>'','demo'=>'1234'], 
+            'code' => ['validate'=>'required','description'=>'验证码','default'=>'','demo'=>'测试请输入：1234'], 
         ];
     }
  

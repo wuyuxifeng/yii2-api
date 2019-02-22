@@ -58,7 +58,7 @@ demo 访问 http://api.zzpan.net/api/doc
 - overviewHtml： 文档页面overview的模板
 - docTitle：     文档中心的标题
 - responseClass： 响应的处理类
-- authType：    Token认证处理类型配置,多个使用逗号分隔,eg:'query,bearer'. 现支持下面几种认证方式:
+- authType：    Token认证处理类型配置,多个使用逗号分隔,eg:'query,bearer,header'. 现支持下面几种认证方式:
     - query: 请求参数中认证，即把token放在地址中 http://server.example.com/apiurl?token=token
     - header:  http请求头 X-Api-Key:token , 下面是http协议的请求示例：
     ```
