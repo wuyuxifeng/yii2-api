@@ -144,7 +144,14 @@ function params(){
     - in: 范围内验证。 eg：in:1|2|3 表示输入的值必须是 1,2,3 其中的一个值
     - _xxxx: 带有下划线开头表示自定义验证
 
-### 预览
+
+
+### 组织文件目录demo
+
+<p><img width="650" src="./docs/4.png"></p>
+
+### 文档中心预览
+
 <p><img width="650" src="./docs/1.jpg"></p>
 <p><img width="650" src="./docs/2.jpg"></p>
 <p><img width="650" src="./docs/3.jpg"></p>
