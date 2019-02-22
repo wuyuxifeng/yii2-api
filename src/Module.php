@@ -45,13 +45,14 @@ class Module extends \yii\base\Module implements BootstrapInterface{
     public $overviewHtml    ='index';
 
     public $docTitle="接口文档中心";
+
  
     /**
      * 认证的的方式 多个用逗号分隔 eg:Query,Basic
      *
      * @var string
      */
-    public $authType='query,bearer';
+    public $authType='query,bearer,header';
 
     /**
      * token认证的集合，可使用的认证过滤器参阅 \yii\filters\auth

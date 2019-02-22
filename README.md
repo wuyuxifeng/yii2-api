@@ -59,20 +59,20 @@ demo 访问 http://api.zzpan.net/api/doc
 - docTitle：     文档中心的标题
 - responseClass： 响应的处理类
 - authType：    Token认证处理类型配置,多个使用逗号分隔,eg:'query,bearer'. 现支持下面几种认证方式:
-    - Query: 请求参数中认证，即把token放在地址中 http://server.example.com/apiurl?token=token
-    - Header:  http请求头 X-Api-Key:token , 下面是http协议的请求示例：
+    - query: 请求参数中认证，即把token放在地址中 http://server.example.com/apiurl?token=token
+    - header:  http请求头 X-Api-Key:token , 下面是http协议的请求示例：
     ```
     GET /apiurl HTTP/1.1
     Host: server.example.com
     X-Api-Key: token
     ```
-    - Bearer：http请求头 Authorization ,下面是http协议的请求示例：
+    - bearer：http请求头 Authorization ,下面是http协议的请求示例：
     ```
     GET /apiurl HTTP/1.1
     Host: server.example.com
     Authorization: Bearer token
     ```
-- builtInAuthTypes 认证类型的集合，可使用的认证过滤器参阅 \yii\filters\auth
+- builtInAuthTypes：认证类型的集合，可使用的认证过滤器参阅 \yii\filters\auth
 
 ### api配置文件
 ```

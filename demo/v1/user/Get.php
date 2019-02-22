@@ -29,12 +29,14 @@ class Get extends \wuyuxifeng\api\IApi{
      */
     function handle($params){   
 
-     
+        $identity=Yii::$app->user->identity;
+      
         return [
+            'identity'=>$identity->getId(),
             'uid'=>123,
             'username'=>'frank',
             'mobile'=>'1599999956',
-            'sex'=>'男',
+            'sex'=>'男2',
             'balance'=>1090.55,
             'loginLog'=>[
                 ['ip'=>'127.0.0.1','date'=>'2019-02-20 18:20:10'],

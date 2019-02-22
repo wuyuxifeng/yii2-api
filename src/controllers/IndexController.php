@@ -3,6 +3,7 @@ namespace wuyuxifeng\api\controllers;
 use yii;  
 use yii\filters\auth\QueryParamAuth;  
 use yii\filters\auth\CompositeAuth;  
+use yii\filters\RateLimiter;
 use wuyuxifeng\api\ApiPackage;
 use wuyuxifeng\api\IApi;
 use wuyuxifeng\api\ErrorHandler;
@@ -73,7 +74,8 @@ class IndexController extends \yii\base\Controller{
 	 */
 	public function behaviors()	{
 		$behaviors = parent::behaviors();
-		if($this->clazz->auth==true){ 			
+		if($this->clazz->auth==true){ 		
+	 
 			$as=explode(',',$this->module->authType);	
 			$authMethods=[];
 			foreach($as as $i) {		

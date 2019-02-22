@@ -97,16 +97,43 @@ class Config extends Component{
      *
      * @return void
      */
-    static function getGnames(){
+    static function searchKey($key){
         $all=Yii::$app->controller->module->apiConfig;
-        $groups=[];
+        $list=[];
+        $groupkeys=[];
         foreach($all as $v=>$methods){
             foreach($methods as $method=>$params){
-                list($g)=explode(".",$method);
-                $groups[$g]=$methods[$method]?:$g;
+                if(strpos($method,'.')===false){
+                    $groupkeys[$method]=$params;
+                    continue;
+                }
+                try{
+                    $clazz=Yii::createObject($params);
+                }catch(\Excepiton $e){
+                    continue;
+                }
+                list($g)=explode('.',$method);
+                $keys=[
+                    $method,$clazz->apiDescription,$g,get_class($clazz),$v,$groupkeys[$g]
+                ];
+                $keys=join(',',$keys);
+                if(stripos($keys,$key)!==false){
+                    $groups[$v][$method]['apiDescription']=$clazz->apiDescription;
+                    $groups[$v][$method]['keys']=$keys;
+                    $list[]=[
+                        'method'=>$method,
+                        'v'=>$v,
+                        'apiDescription'=>$clazz->apiDescription,
+                        'verbs'=>$clazz->verbs,
+                        'auth'=>$clazz->auth,
+                        'g'=>$g
+
+                    ];
+                }
+               
             }
         }
         
-        //dump($groups);
-    }
+        return ($list);
+    } 
 }

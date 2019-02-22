@@ -44,6 +44,9 @@ abstract class IApi extends DynamicModel{
     public $userModelClass='';
 
     public $apiDescription=''; 
+
+
+
     private $_identity;
 
   

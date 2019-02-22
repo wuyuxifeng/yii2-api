@@ -50,7 +50,6 @@ $nowv=Yii::$app->request->get('v',$defaultVersion);
           </ul>
           <form class="navbar-form navbar-right" action='<?=Url::to(['doc/search'])?>' method=get >
             <input type="text" class="form-control" placeholder="Search..." name=key >
-            <input type="hidden" value="<?=$v?>"name=v >
           </form>
         </div>
       </div> 
