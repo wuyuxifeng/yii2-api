@@ -21,12 +21,21 @@ return [
         'cart2.delete'   =>\wuyuxifeng\demo\v1\cart\Delete::class,
         'cart2.update'   =>\wuyuxifeng\demo\v1\cart\Update::class,
         'cart2.checkout'   =>\wuyuxifeng\demo\v1\cart\Checkout::class,
+
+        'order'=>'订单',
+        'theme'=>'主题',
+        'member'=>'会员',
+        'aftersale'=>'售后',
+        'shop'=>'店铺管理',
+        'shopmember'=>'店铺用户',
         
     ],
     'v2'=>[		   
         'user'=>'用户',     
         'user.get'=>['class'=>'wuyuxifeng\demo\v2\user\Get','auth'=>true],  
     ],
+
+ 
     
  
 ];
