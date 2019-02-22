@@ -26,11 +26,11 @@ class Decode extends \wuyuxifeng\api\IApi{
         $encryptedData=base64_decode($params['encryptedData']);        
         $result=openssl_decrypt( $encryptedData, "AES-128-CBC", $aesKey, 1, $aesIV);   
         if(empty($result)){
-            throw new Exception(('解码错误'));
+            throw new \Exception(('解码错误'));
         }
         $result=json_decode($result,1);   
         if(empty($result)){
-            throw new Exception(('解码JSON错误'));
+            throw new \Exception(('解码JSON错误'));
         }
         return $result;
     }
