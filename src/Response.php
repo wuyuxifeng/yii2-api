@@ -13,7 +13,7 @@ class Response extends Component {
      * @param array $data
      * @return void
      */    
-    public function renderJson($msg='',$code=200,$data=''){
+    public function render($msg='',$code=200,$data=''){
         $resarr=[
             'code'=>$code,
             'msg'=>$msg,
@@ -31,7 +31,7 @@ class Response extends Component {
      * @return void
      */
     public function renderException($e,$code=500){    
-        return $this->renderJson($e->getMessage(),$e->getCode()?:$code);
+        return $this->render($e->getMessage(),$e->getCode()?:$code);
     }
     /**
      * 成功的输出
@@ -41,6 +41,6 @@ class Response extends Component {
      * @return void
      */
     function renderSuccess($data,$code=200,$msg='success'){
-        return $this->renderJson($msg,$code,$data);
+        return $this->render($msg,$code,$data);
     }
 }

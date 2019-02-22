@@ -54,7 +54,7 @@ demo 访问 http://api.zzpan.net/api/doc
 - defaultVersion : 默认的版本号
 - overviewHtml： 文档页面overview的模板
 - docTitle：     文档中心的标题
-- responseClass： 响应的处理类， 如果想实现输出xml格式，请继承wuyuxifeng\api\Response重写renderJson,配置即可
+- responseClass： 响应的处理类， 如果想实现输出xml格式，请继承wuyuxifeng\api\Response重写render方法,配置即可
 - errorHandlerClass： 异常处理类，如果想实现默认的错误code不是500，而是 0，请重写该类，配置即可
 - authType：    Token认证处理类型配置,多个使用逗号分隔,eg:'query,bearer,header'. 现支持下面几种认证方式:
     - query: 请求参数中认证，即把token放在地址中 http://server.example.com/apiurl?token=token
