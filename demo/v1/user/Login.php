@@ -5,7 +5,8 @@ use yii;
  
 
 class Login extends \wuyuxifeng\api\IApi{  
-    public $apiDescription = "手机登陆,颁发Token";     
+    public $apiDescription = "手机登陆,颁发Token";    
+    public $verbs='POST'; 
 
     function params(){
         return [           
@@ -16,7 +17,7 @@ class Login extends \wuyuxifeng\api\IApi{
     }
  
     /**
-     * @return string token 登陆成功的token  uid-time-sign
+     * @return string token 登陆成功的token：uid-time-sign
      * @return int uid 用户的id
      */
     function handle($params){  

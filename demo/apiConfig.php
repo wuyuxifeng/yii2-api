@@ -8,20 +8,25 @@ return [
 
         'user.xcx.decode'=>'wuyuxifeng\demo\v1\user\Decode',        
         'user.login'=>\wuyuxifeng\demo\v1\user\Login::class,
-        'user.test'=>\wuyuxifeng\demo\v1\user\Test::class,
- 
-  
+        'user.test'=>\wuyuxifeng\demo\v1\user\Test::class,  
 
         'cart'=>'购物车',
         'cart.get'      =>\wuyuxifeng\demo\v1\cart\Get::class,
         'cart.delete'   =>\wuyuxifeng\demo\v1\cart\Delete::class,
         'cart.update'   =>\wuyuxifeng\demo\v1\cart\Update::class,
         'cart.checkout'   =>\wuyuxifeng\demo\v1\cart\Checkout::class,
+
+        'cart2'=>'购物车2',
+        'cart2.get'      =>\wuyuxifeng\demo\v1\cart\Get::class,
+        'cart2.delete'   =>\wuyuxifeng\demo\v1\cart\Delete::class,
+        'cart2.update'   =>\wuyuxifeng\demo\v1\cart\Update::class,
+        'cart2.checkout'   =>\wuyuxifeng\demo\v1\cart\Checkout::class,
         
     ],
     'v2'=>[		   
         'user'=>'用户',     
         'user.get'=>['class'=>'wuyuxifeng\demo\v2\user\Get','auth'=>true],  
     ],
+    
  
 ];

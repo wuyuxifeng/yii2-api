@@ -2,6 +2,10 @@
 namespace wuyuxifeng\demo;
 use Yii;  
 use yii\web\UnauthorizedHttpException;
+/**
+ * 这是一个用于演示的 Identity类 
+ * 
+ */
 class Identity implements \yii\web\IdentityInterface{	 
 
     public static $tokenValidationKey='abcd';

@@ -23,7 +23,7 @@ php composer.phar require --prefer-dist wuyuxifeng/yii2-api
 ```
 
 
-gitee : https://gitee.com/wuyuxifeng/yii2-api
+仓库地址 : https://gitee.com/wuyuxifeng/yii2-api
 
 问题讨论： https://gitee.com/wuyuxifeng/yii2-api/issues
 
