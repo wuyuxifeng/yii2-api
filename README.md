@@ -74,7 +74,7 @@ demo 访问 http://api.zzpan.net/api/doc
 
 ### api配置
 ```
-// apiConfig.php
+// apiConfig.php  ,可以参阅demo文件  wuyuxifeng\demo\apiConfig
 return [    
     'v1'=>[		    
         'user'      => '用户',  //key 不含有.符号的，用来分类
