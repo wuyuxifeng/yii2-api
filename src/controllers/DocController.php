@@ -69,7 +69,7 @@ class DocController extends \yii\web\Controller{
         return $this->title('测试：'.$method)->actionInfo('test'); 
     } 
     function actionSearch(){
-        $key=Yii::$app->request->get('key');
+        $key=Yii::$app->request->post('key');
         $all=Yii::$app->controller->module->apiConfig;
 
         foreach($all as $v=>$methods){

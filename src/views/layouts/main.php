@@ -48,7 +48,7 @@ $nowv=Yii::$app->request->get('v',$defaultVersion);
             </li>
 
           </ul>
-          <form class="navbar-form navbar-right" action='<?=Url::to(['doc/search'])?>' method=get >
+          <form class="navbar-form navbar-right" action='<?=Url::to(['doc/search'])?>' method=post >
             <input type="text" class="form-control" placeholder="Search..." name=key >
           </form>
         </div>
