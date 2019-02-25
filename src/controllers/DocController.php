@@ -111,14 +111,18 @@ class DocController extends \yii\web\Controller{
         $end = \microtime(true);
         // 检查是否有错误发生
         if(curl_errno($curl)){
-            $return='curl error:'.curl_error($curl);            
+            $return='curl error:'.curl_error($curl);     
+            $return=[
+                'code'=>'500',
+                'msg'=>'curl error:'.curl_error($curl),
+            ];       
         }else{
             $return=$data;
         }
         curl_close($curl);        
         return $this->asJson([
             'return'=>$return,
-            'returnJson'=>json_decode($return),
+            'returnJson'=>is_array($return)?$return:json_decode($return),
             'time'=>round($end-$start,4),
             'reqUrl'=>$reqUrl
         ]);
