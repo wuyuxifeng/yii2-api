@@ -82,7 +82,7 @@ return [
         'user.get2' => 'wuyuxifeng\demo\v1\user\Get', //等同['class'=>'wuyuxifeng\demo\v1\user\Get']
         'user.get3' => \wuyuxifeng\demo\v1\user\Get::class,  
     ],
-    'v2=>[
+    'v2'=>[
         'user'      =>'用户',
         'user.get' => \wuyuxifeng\demo\v2\user\Get::class,  
         //.....
