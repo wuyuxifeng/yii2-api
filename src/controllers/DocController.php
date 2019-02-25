@@ -146,7 +146,7 @@ class DocController extends \yii\web\Controller{
     }
  
   
-    function beforeAction(){
+    function beforeAction($action){
         return true;
     }
 }
