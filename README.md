@@ -38,7 +38,12 @@ packagist.org : https://packagist.org/packages/wuyuxifeng/yii2-api
         'apiConfig'=>require(__DIR__ . '/apiConfig.php'),    		
     ]
 ],
-'bootstrap' => ['myapi'], 	
+'bootstrap' => ['myapi'], 
+'components	=>[
+    'user' => [
+        'identityClass' => 'wuyuxifeng\demo\Identity',  //这是用与测试的Identity
+    ],
+]
 ```
 
 myapi是module的名字,请自定义
