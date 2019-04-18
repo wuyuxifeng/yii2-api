@@ -6,7 +6,7 @@ use yii;
 
 class Login extends \wuyuxifeng\api\IApi{  
     public $apiDescription = "手机登陆,颁发Token";    
-    public $verbs='POST'; 
+    public $verbs='POST,GET'; 
 
     function params(){
         return [           

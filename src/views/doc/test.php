@@ -45,12 +45,12 @@ ksort($params);
         <td><?=$val['description']?></td> 
         <td><?=$val['demo']?></td> 
     </tr>
-    <?php endforeach?>
-</table>
+    <?php endforeach?> 
+</table> 
 
-<button class='btn btn-success btnstart'>执行请求</button>
-
-<h3 class=returnx >执行结果 </h3>
+<button class='btn btn-success btnstart'>执行请求 </button> 
+ 
+<h3 class=returnx >执行结果</h3>
 <pre><code id="return">...</code></pre>
 
 <div class=returnurl >
@@ -64,6 +64,8 @@ ksort($params);
 <script>
 $(function(){
     $('.btnstart').click(function(){
+        var btnobj=$(this);
+        btnobj.attr('disabled',true).append('<i class="glyphicon glyphicon-refresh"></i>');
         var data={};
         $('.tr-field').each(function(k,v){
             var field=$(v).find('.field').text();
@@ -81,6 +83,7 @@ $(function(){
                 data,apiurl,verbs        
             },
             success:function(ret){
+                btnobj.attr('disabled',false).find('i').remove();
                 $('.returnx label').remove();     
                 $('.returnx').append('<label class="label label-warning" title="耗时">'+ret.time+'s </label>');
                 $('#return').html('请求链接:<a href='+ret.reqUrl+' target=_blank > '+ret.reqUrl+'</a><br><br>'+ret.return);
@@ -92,6 +95,7 @@ $(function(){
                 $('.well-returnurl').html("<a href='"+ret.reqUrl+"' target=_blank >"+ret.reqUrl+"</a>");
             },
             error:function(ret){
+                btnobj.attr('disabled',false);
                 console.log(ret)
                 $('.returnx label').remove();     
                 $('#return').html(ret.responseText); 
