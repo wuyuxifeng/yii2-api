@@ -16,27 +16,43 @@ use wuyuxifeng\api\exception\InvalidApiException;
 class DocController extends \yii\web\Controller{ 
     public $title;
 
+   
 	/**
 	 * 注册异常捕获类，用于接管抛出的异常
 	 *
 	 * @return void
 	 */
 	function init(){
-	    $this->layout="main";
-	}
+	    $this->layout="@wuyuxifeng/api/views/layouts/main";
+    }
+
+    /**
+     * 模板渲染指定路径
+     *
+     * @param [type] $view
+     * @param array $params
+     * @return void
+     */
+    function render($view,$params=[]){
+        return parent::render('@wuyuxifeng/api/views/doc/'.$view,$params);
+    }
+
 	/**
 	 * invoke method
 	 *
 	 * @return void
 	 */
-	function actionIndex(){       
-         
+	function actionIndex(){                
         return $this->title('首页')->render($this->module->overviewHtml);
     }
+ 
     function actionGroup(){       
+ 
         $list=Config::getActiveGroupList();
         
         $g=Yii::$app->request->get('g');  
+
+     
         return $this->title($list['gname'].' 相关接口')->render('group',[
             'list'=>$list,
             'g'=>$g,
@@ -150,7 +166,10 @@ class DocController extends \yii\web\Controller{
     }
  
   
-    function beforeAction($action){
+    function beforeAction($action){  
+        if($this->module->openAccess===false && !$this->module->checkAccess($action)){
+            throw new InvalidApiException('对不起，您现在还没获此操作的权限');
+        }      
         return true;
     }
 }

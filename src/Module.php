@@ -36,13 +36,18 @@ class Module extends \yii\base\Module implements BootstrapInterface{
     //响应处理类
     public $responseClass       ='wuyuxifeng\api\Response'; 
     //错误处理类
-    public $errorHandlerClass   ='wuyuxifeng\api\ErrorHandler';    
-    
+    public $errorHandlerClass   ='wuyuxifeng\api\ErrorHandler';       
+
+    //用于检测后台会话的类,如果文档中心只能让登陆后的用户访问
+    public $openAccess          =true; 
+
     //文档中心的 首页的模板
-    public $overviewHtml    ='index';
+    public $overviewHtml        ='index';
 
     //文档中心的标题
     public $docTitle="接口文档中心";
+
+   
  
     /**
      * 认证的的方式 多个用逗号分隔 eg:Query,Basic
@@ -62,6 +67,11 @@ class Module extends \yii\base\Module implements BootstrapInterface{
         'bearer'=>'yii\filters\auth\HttpBearerAuth', 
         //'basic'=>'yii\filters\auth\HttpBasicAuth',
     ];
+
+
+    public $classZir=null;
+
+
     /**
      *
      * @inheritdoc
@@ -70,7 +80,9 @@ class Module extends \yii\base\Module implements BootstrapInterface{
     /**  
      * @inheritdoc
      */
-    public $controllerNamespace = 'wuyuxifeng\api\controllers';    
+    public $controllerNamespace = 'wuyuxifeng\api\controllers';   
+    
+   
  
     /**  
      * @inheritdoc
@@ -82,7 +94,7 @@ class Module extends \yii\base\Module implements BootstrapInterface{
         //     $app->getView()->on(View::EVENT_END_BODY, [$this, 'renderToolbar']);
         //     $app->getResponse()->on(Response::EVENT_AFTER_PREPARE, [$this, 'setDebugHeaders']);
         // });
-
+          
         $app->getUrlManager()->addRules([
             [
                 'class' => 'yii\web\UrlRule',
@@ -114,4 +126,13 @@ class Module extends \yii\base\Module implements BootstrapInterface{
 
  
  
+    /**
+     * 验证是否需要登陆
+     *
+     * @param action $action
+     * @return boolean  true 可以访问，false不能访问
+     */
+    public function checkAccess($action){     
+        return true;   
+    } 
 }
