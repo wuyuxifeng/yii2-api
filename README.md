@@ -51,7 +51,9 @@ myapi是module的名字,请自定义
 接口文档 请访问  http://domain/myapi/doc
 
 demo 访问 http://api.zzpan.net/api/doc
+
 文件上传api demo: http://api.zzpan.net/api/doc/search?key=upload
+
 文件上传demo: http://api.zzpan.net/test-upload.php
 
 
