@@ -51,6 +51,8 @@ myapi是module的名字,请自定义
 接口文档 请访问  http://domain/myapi/doc
 
 demo 访问 http://api.zzpan.net/api/doc
+文件上传api demo: http://api.zzpan.net/api/doc/search?key=upload
+文件上传demo: http://api.zzpan.net/test-upload.php
 
 
 配置选项：
@@ -189,3 +191,4 @@ function params(){
 <p><img width="650" src="https://gitee.com/wuyuxifeng/yii2-api/raw/master/docs/1.jpg"></p>
 <p><img width="650" src="https://gitee.com/wuyuxifeng/yii2-api/raw/master/docs/2.jpg"></p>
 <p><img width="650"   src="https://gitee.com/wuyuxifeng/yii2-api/raw/master/docs/3.jpg"></p>
+<p><img width="650"   src="https://gitee.com/wuyuxifeng/yii2-api/raw/master/docs/5.png"></p>

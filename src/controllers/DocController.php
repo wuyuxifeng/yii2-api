@@ -85,19 +85,16 @@ class DocController extends \yii\web\Controller{
         return $this->title('测试：'.$method)->actionInfo('test'); 
     } 
     function actionSearch(){
-        $key=Yii::$app->request->post('key');
+        $key=Yii::$app->request->get('key');
+  
         $all=Yii::$app->controller->module->apiConfig;
-
-        foreach($all as $v=>$methods){
-            foreach($methods as $method=>$params){
-
-            }
-        }
+ 
         $list=Config::searchKey($key);
 
         return $this->title("搜索 $key")->render('search',[
             'v'=>$this->getNowv(),
-            'list'=>$list
+            'list'=>$list,
+            'key'=>$key,
         ]);
     }
 
