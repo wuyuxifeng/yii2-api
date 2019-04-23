@@ -26,14 +26,14 @@ class Module extends \wuyuxifeng\api\Module  {
      */
     public function checkAccess($action){     
 
-        //cooke -demo 
+        //cookie -demo 
         if($_COOKIE['isadmin']){
             return true;
         }else{
             return false;
         }
 
-        //sesson-demo
+        //session-demo
         if($_SESSION['isadmin']){
             return true;
         }else{
