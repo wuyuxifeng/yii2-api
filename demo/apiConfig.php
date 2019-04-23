@@ -9,6 +9,10 @@ return [
         'user.xcx.decode'=>'wuyuxifeng\demo\v1\user\Decode',        
         'user.login'=>\wuyuxifeng\demo\v1\user\Login::class,
         'user.test'=>\wuyuxifeng\demo\v1\user\Test::class,  
+        'user.upload'=>\wuyuxifeng\demo\v1\user\Upload::class,  
+        'user.upload2'=>\wuyuxifeng\demo\v1\user\Upload2::class,  
+        'user.upload3'=>\wuyuxifeng\demo\v1\user\Upload3::class,  
+        'user.upload4'=>\wuyuxifeng\demo\v1\user\Upload4::class,  
 
         'cart'=>'购物车',
         'cart.get'      =>\wuyuxifeng\demo\v1\cart\Get::class,

@@ -126,6 +126,14 @@ params() 示例如下：
 function params(){
     return [
         'myfield'=>['type'=>'string','validate'=>'required,number,in:1|2|3','demo'=>'123','description'=>'描述'],
+        'file1'=>['type'=>'string','validate'=>[
+            'file'=>[
+                'extensions'=>'jpg,gif,png',
+                'minSize'=>10240,
+                'maxFiles'=>1,
+            ],
+            'required'
+        ],'demo'=>'123','description'=>'二级制流文件上传，name=file1'],
     ];
 }
 ```
@@ -142,10 +150,34 @@ function params(){
     - date: 日期格式
     - email: 邮箱地址
     - url: url地址
-    - ip: ip地址
+    - ip: ip地址    
     - in: 范围内验证。 eg：in:1|2|3 表示输入的值必须是 1,2,3 其中的一个值
     - _xxxx: 带有下划线开头表示自定义验证
-
+    - 多参数的验证 validate 应该是一个数组，key为验证器的名称，value为验证的属性,参见 yii\validators\Validator::builtInValidators ： 
+       - `boolean`: [[BooleanValidator]]
+       - `captcha`: [[\yii\captcha\CaptchaValidator]]
+       - `compare`: [[CompareValidator]]
+       - `date`: [[DateValidator]]
+       - `datetime`: [[DateValidator]]
+       - `time`: [[DateValidator]]
+       - `default`: [[DefaultValueValidator]]
+       - `double`: [[NumberValidator]]
+       - `each`: [[EachValidator]]
+       - `email`: [[EmailValidator]]
+       - `exist`: [[ExistValidator]]
+       - `file`: [[FileValidator]]
+       - `filter`: [[FilterValidator]]
+       - `image`: [[ImageValidator]]
+       - `in`: [[RangeValidator]]
+       - `integer`: [[NumberValidator]]
+       - `match`: [[RegularExpressionValidator]]
+       - `required`: [[RequiredValidator]]
+       - `safe`: [[SafeValidator]]
+       - `string`: [[StringValidator]]
+       - `trim`: [[FilterValidator]]
+       - `unique`: [[UniqueValidator]]
+       - `url`: [[UrlValidator]]
+       - `ip`: [[IpValidator]]
 
 
 ### 组织文件目录demo

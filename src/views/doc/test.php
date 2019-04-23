@@ -1,5 +1,10 @@
 <?php
 $params=$class->params();
+$validatestring=[];
+foreach($params as $field=>$rule){ 
+    foreach($rule['validate'] as $key=>$value)
+        $validatestring[]=is_numeric($key)?$value:$key;
+}
 if($class->auth){
     $params['token']=[
         'field'=>'token',
@@ -32,16 +37,33 @@ ksort($params);
         <th>数据类型</th>
         <th>验证条件</th>
         <th>描述</th>     
-        <th>示例值</th>     
+        <th style='width:30%'>示例值</th> 
     </tr>    
     <?php foreach($params as $field=>$val):?>
-    <tr class=tr-field >   
+    <tr class='tr-field tr-v' >   
         <td class='field'><code><?=$field?></code></td>
         <td>
             <input type="text" style='width:100%' class=input >
         </td>
         <td><?=$val['type']?:'string'?></td>
-        <td><?=join(',',(array)$val['validate'])?></td>
+        <td>       
+        <?php           
+            $sp='';
+            if(is_string($val['validate'])){
+                echo $sp.$val['validate'];
+            }elseif(is_array($val['validate'])){
+                foreach($val['validate'] as $k=>$v){         
+                    if(is_numeric($k)) echo $sp.$v;
+                    elseif(is_array($v)){
+                        $title=json_encode($v,JSON_UNESCAPED_UNICODE);
+                        echo $sp."<span title='$title'   >$k</span>";
+                    }
+                    $sp=',';
+                }
+            }
+           
+         ?>
+        </td>
         <td><?=$val['description']?></td> 
         <td><?=$val['demo']?></td> 
     </tr>
@@ -107,4 +129,6 @@ $(function(){
 
 <style>
 .label{font-size:12px}
+.tr-v span{text-decoration:underline}
+table td {word-break: break-all;}
 </style>

@@ -19,6 +19,18 @@ class Test extends \wuyuxifeng\api\IApi{
             'test6'=>['type'=>'string','validate'=>'_checktest6','demo'=>'php','description'=>'自定义验证，测试请传入 yii2'],
             'test7'=>['type'=>'boolean','validate'=>'boolean','demo'=>'1','description'=>'boolean验证'],
             'test8'=>['type'=>'float','validate'=>'','demo'=>'','description'=>'空验证'],
+            'test9'=>['type'=>'file','validate'=>[
+                'file'=>[
+                    'extensions'=>'png,jpg,gif',
+                    'minSize'=>5200,
+                    'uploadRequired'=>'请上传一个图片',
+                    'maxFiles'=>1,      
+                ],
+                'safe',
+                'in'=>[
+                    'range'=>[1,2]
+                ],
+            ],'demo'=>'','description'=>'文件验证'],
         ];
     }
  

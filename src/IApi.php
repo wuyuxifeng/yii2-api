@@ -12,6 +12,7 @@ use yii\validators\RequiredValidator;
 use yii\validators\Validator;
 use yii\base\DynamicModel;
 use wuyuxifeng\api\exception\InvalidApiException;
+use yii\web\UploadedFile;
 
 abstract class IApi extends DynamicModel{
     /**
@@ -62,13 +63,16 @@ abstract class IApi extends DynamicModel{
         }      
         $params=array_keys($this->params()?:[]);           
         parent::__construct($params);
-        
-        if(preg_match("/get/i",$this->verbs)){
-            $this->setAttributes(Yii::$app->request->queryParams);       
-        }else{
-            $this->setAttributes(Yii::$app->request->bodyParams);       
+  
+        $values=array_merge(Yii::$app->request->bodyParams,Yii::$app->request->queryParams); 
+        $this->setAttributes($values);      
+        foreach($this->params() as $field=>$rule){
+            if(isset($rule['validate']['file'])){
+                $this->$field=UploadedFile::getInstanceByName($field);
+            }
         }
-
+ 
+     
         $validators = $this->createValidators();
         $this->validate();
         $error=$this->getFirstErrorString();
@@ -88,9 +92,7 @@ abstract class IApi extends DynamicModel{
      * @param [type] $params
      * @return void
      */
-    abstract function params();
-
- 
+    abstract function params(); 
     
     /**
      * 返回示例
@@ -129,16 +131,14 @@ abstract class IApi extends DynamicModel{
      *
      * @return void
      */
-    public function createValidators(){   
-        // $rules=$this->rules() ;
-        // if(!empty($rules)) return parent::createValidators();
+    public function createValidators(){    
         $params=$this->params();
         $validators=new \ArrayObject; 
         foreach($params as $field=>$param){
             $validates=[];
-            $validate=$param['validate'];
-            if(is_array($validate)){
-                $validates[]=$validate;
+            $validate=$param['validate'];  
+            if(is_array($validate)){       
+                $validates=array_merge($validates,$validate);           
             }elseif(empty($validate)){
                 $validates[]='safe';
             }elseif(stripos($validate,'_')!==false){
@@ -156,11 +156,11 @@ abstract class IApi extends DynamicModel{
                     } 
                     $validates[]=$i;                    
                 }
-            }        
-
-            foreach($validates as $params){
-                if(is_array($params)){                     
-                    $validator = Validator::createValidator($params['validate'], $this, (array)$field,$params['params']);
+            }              
+  
+            foreach($validates as $key=>$params){                  
+                if(is_array($params)){     
+                    $validator = Validator::createValidator($key, $this, (array)$field,$params);               
                 }else{
                     $validator = Validator::createValidator($params, $this, (array)$field,[]);
                 }  
@@ -168,6 +168,7 @@ abstract class IApi extends DynamicModel{
                 $validator->skipOnError=false;
                 $validators->append($validator); 
             }
+ 
         }       
         return $validators;
     }     
