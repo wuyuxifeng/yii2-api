@@ -14,8 +14,7 @@
     },
     "autoload": {
         "psr-4": {
-            "wodrow\\wapi\\": "src/",
-            "wodrow\\wdemo\\": "demo/"
+            "wodrow\\wyii2api\\": "src/"
         }
     }
 }
