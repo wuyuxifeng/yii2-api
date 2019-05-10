@@ -1,21 +1,20 @@
 {
-    "name": "wuyuxifeng/yii2-api",
+    "name": "wodrow/wyii2api",
     "description": "基于yii2的restful组件.一个基于yii2的restful接口组织方案，自动生成在线文档供前端工程师阅读",
     "type": "yii2-extension",
     "license": "MIT",
     "authors": [
         {
-            "name": "frank",
-            "email": "wuyuxifeng@foxmail.com"
+            "name": "wodrow",
+            "email": "wodrow451611cv@gmail.com"
         }
     ], 
     "require": {      
-        "yiisoft/yii2": "~2.0.0"
+        "yiisoft/yii2": "^2.0.18"
     },
     "autoload": {
         "psr-4": {
-            "wuyuxifeng\\api\\": "src/",
-            "wuyuxifeng\\demo\\": "demo/"
+            "wodrow\\wyii2api\\": "src/"
         }
     }
 }

@@ -23,9 +23,9 @@ php composer.phar require --prefer-dist wuyuxifeng/yii2-api
 ```
 
 
-仓库地址 : https://gitee.com/wuyuxifeng/yii2-api
+仓库地址 : https://gitee.com/wodrow/yii2-api
 
-问题讨论： https://gitee.com/wuyuxifeng/yii2-api/issues
+问题讨论： https://gitee.com/wodrow/yii2-api/issues
 
 packagist.org : https://packagist.org/packages/wuyuxifeng/yii2-api
 
