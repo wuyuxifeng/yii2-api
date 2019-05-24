@@ -1,6 +1,6 @@
  <?php
+ use Yii;  
  use yii\helpers\Url;  
- use yii;  
  use wuyuxifeng\api\Config;  
 $defaultVersion=Yii::$app->controller->module->defaultVersion;
 $nowv=Yii::$app->request->get('v',$defaultVersion);
