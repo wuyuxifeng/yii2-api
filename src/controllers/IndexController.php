@@ -14,6 +14,7 @@ use wuyuxifeng\api\exception\InvalidApiException;
  * 负责调用的控制器
  */
 class IndexController extends \yii\base\Controller{ 
+	static public $moduleIns=null;
 	private $clazz;
 
 	/**
@@ -21,13 +22,11 @@ class IndexController extends \yii\base\Controller{
 	 *
 	 * @return void
 	 */
-	function init(){
-		 
+	function init(){		  
 		$this->layout=false;	
-		
+		IndexController::$moduleIns=$this->module;		
 		$handler=Yii::createObject($this->module->errorHandlerClass);	 
 		$handler->register();	
-
 		$method=Yii::$app->request->get('method',null);		
 		$v=Yii::$app->request->get('v',$this->module->defaultVersion);		
 		if($method===null){
@@ -54,7 +53,7 @@ class IndexController extends \yii\base\Controller{
 		}
 		 
 	}
-
+ 
 	/**
 	 * invoke method
 	 *
