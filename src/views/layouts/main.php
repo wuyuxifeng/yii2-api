@@ -14,8 +14,8 @@ $nowv=Yii::$app->request->get('v',$defaultVersion);
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=docice-width, initial-scale=1">    
 <title><?=(Yii::$app->controller->title) ?> - <?=Yii::$app->controller->module->docTitle?></title>
-<link href="http://cdn.bootcss.com/bootstrap/3.3.2/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.bootcss.com/jquery/2.1.4/jquery.min.js"></script>  
+<link href="//cdn.bootcss.com/bootstrap/3.3.2/css/bootstrap.min.css" rel="stylesheet">
+<script src="//cdn.bootcss.com/jquery/2.1.4/jquery.min.js"></script>  
 <?php $this->head() ?>
 </head>
 <?=$this->render('_css')?>
