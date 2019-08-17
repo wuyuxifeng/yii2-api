@@ -43,7 +43,6 @@ abstract class IApi extends DynamicModel{
     public $auth=false;
     public $apiManagerClass='wuyuxifeng\ApiManager';
     public $userModelClass='';
-
     public $apiDescription=''; 
 
 
@@ -103,6 +102,24 @@ abstract class IApi extends DynamicModel{
         return '返回示例(无)';
     }
 
+    /**
+     * 处理handdle事件之后
+     *
+     * @param array $data
+     * @return void
+     */
+    public function afterHandle($data=[]){
+        return $data;
+    }
+    /**
+     * 处理之前的 handle
+     *
+     * @param [type] $params
+     * @return void
+     */
+    public function beforeHandle($params){ 
+        return true;
+    }
  
     /**
      * 当接口auth是true的时候，user才会存在

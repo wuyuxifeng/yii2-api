@@ -59,15 +59,17 @@ class IndexController extends \yii\base\Controller{
 	 *
 	 * @return void
 	 */
-	function actionIndex(){ 
-	 
+	function actionIndex(){ 	 
 		$return=$this->clazz->prepareCheck(); 	 
-		$return=$this->clazz->handle($this->clazz->attributes); 	 
+		if($this->clazz->beforeHandle($this->clazz->attributes)){
+			$return=$this->clazz->handle($this->clazz->attributes); 			
+		}else{
+			throw new InvalidApiException('强制终止运行');
+		}
+		$return=$this->clazz->afterHandle($return);	 
 		echo $this->module->getResponse()->renderSuccess($return); 	 
 		exit;
-	}
-	
- 
+	} 
 
 	/**
 	 * 验证的行为,包含  回话的验证，速率的验证
