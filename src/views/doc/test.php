@@ -13,7 +13,7 @@ if($class->auth){
         'description'=>'登陆颁发的token',
     ];
 }
-ksort($params);
+// ksort($params);
 ?>
 
 <ol class="breadcrumb">
@@ -32,12 +32,12 @@ ksort($params);
 <h3>输入参数</h3>
 <table class="table table-striped table-bordered "  >
     <tr>
-        <th>字段</th>
+        <th style='width:100px'>字段</th>
         <th>输入值</th>
         <th>数据类型</th>
         <th>验证条件</th>
-        <th>描述</th>     
-        <th style='width:30%'>示例值</th> 
+        <th style='width:300px'>描述</th>     
+        <th style='width:200px'>示例值</th> 
     </tr>    
     <?php foreach($params as $field=>$val):?>
     <tr class='tr-field tr-v' >   

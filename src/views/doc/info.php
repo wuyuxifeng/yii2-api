@@ -8,7 +8,7 @@ if($class->auth){
         'description'=>'登陆颁发的token',
     ];
 }
-ksort($params);
+// ksort($params);
 ?>
 <ol class="breadcrumb">
   <li><i class='glyphicon glyphicon-home'></i> <a href="<?=\yii\helpers\Url::to(['doc/index'])?>">Overview</a></li>
