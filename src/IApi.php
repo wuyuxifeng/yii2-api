@@ -62,11 +62,10 @@ abstract class IApi extends DynamicModel{
         }      
         $params=array_keys($this->params()?:[]);           
         parent::__construct($params);
-        if(Yii::$app->request->isPost && preg_match("/post/i",$this->verbs)){
-            $this->setAttributes(Yii::$app->request->bodyParams);
-        }else{
-            $this->setAttributes(Yii::$app->request->queryParams); 
-        }
+
+        $allparams=array_merge(Yii::$app->request->bodyParams,Yii::$app->request->queryParams);
+        $this->setAttributes($allparams);
+        
         $validators = $this->createValidators();
         $this->validate();
         $error=$this->getFirstErrorString();
