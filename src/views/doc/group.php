@@ -19,7 +19,7 @@
         <td><a href="<?=\yii\helpers\Url::to(['info','method'=>$method,'v'=>$v,'g'=>$g])?>"><?=$method?></a></td>
         <td><?=$item['apiDescription']?></td>
         <td><?=$item['verbs']?></td>
-        <td><?=$item['instance']['auth']?'true':'false'?></td>
+        <td><?=$item['instance']['auth']?'<b style=color:red >true</b>':'false'?></td>
         <td>
             <a href="<?=Url::to(['doc/test','method'=>$method,'v'=>$v,'g'=>$g])?>">测试</a> |
             <a href="<?=Url::to(['doc/info','method'=>$method,'v'=>$v,'g'=>$g])?>#params">详细参数</a> |
