@@ -13,6 +13,9 @@ if($class->auth){
         'description'=>'登陆颁发的token',
     ];
 }
+
+$refs=$class->ref();
+
 // ksort($params);
 ?>
 
@@ -29,6 +32,16 @@ if($class->auth){
     <label class='label label-warning'><?=$class->verbs?></label>
     <span class="apiurl"><?=$apiUrl?></span>
 </p> 
+
+<?php if($refs['marks']):?>
+<h3>备注说明</h3>
+    <div class="alert alert-warning">
+        <?php foreach($refs['marks'] as $item):?> 
+        <p> <?=$item?></p>
+        <?php endforeach?>
+    </div>
+<?php endif?>
+
 <h3>输入参数</h3>
 <table class="table table-striped table-bordered "  >
     <tr>
