@@ -8,6 +8,8 @@ if($class->auth){
         'description'=>'登陆颁发的token',
     ];
 }
+$refs=$class->ref();
+ 
 // ksort($params);
 ?>
 <ol class="breadcrumb">
@@ -26,6 +28,16 @@ if($class->auth){
 
  
 </p>
+
+<?php if($refs['marks']):?>
+<h3>备注说明</h3>
+    <div class="alert alert-warning">
+        <?php foreach($refs['marks'] as $item):?> 
+        <p> <?=$item?></p>
+        <?php endforeach?>
+    </div>
+<?php endif?>
+
 <h3>输入参数</h3>
 <table class="table table-striped table-bordered table-condensed">
     <tr>
@@ -71,7 +83,7 @@ if($class->auth){
         <th>返回类型</th>
         <th>说明</th>  
     </tr>    
-    <?php foreach($class->ref() as $k=>$val):?>
+    <?php foreach($refs['returns'] as $k=>$val):?>
     <tr>   
         <td><code><?=$val['field']?></code></td>
         <td><?=$val['type']?></td>

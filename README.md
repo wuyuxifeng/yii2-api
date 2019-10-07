@@ -122,7 +122,9 @@ class Test extends \wuyuxifeng\api\IApi{
 - params()  必须实现，定义输入的参数，和基本的校验规则
 - handle()  必须实现，逻辑处理。对于需要认证的接口中可以使用 Yii::$app->user->identity 获取用户的实例
 - returnJson()  返回示例，用于生成接口文档中的示例 json
-- handle 的注解用来生成在线文档的返回字段，规则为 @return [类型] [字段] [说明]
+- handle 的注解用来生成在线文档的返回字段/备注说明,规则为:
+    -  @return [类型] [字段] [说明]  , 定义输出"返回字段"
+    -  @mark xxxx  ,定义输出"备注说明"
 
 params() 示例如下：
 

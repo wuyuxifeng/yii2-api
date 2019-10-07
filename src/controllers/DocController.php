@@ -68,7 +68,7 @@ class DocController extends \yii\web\Controller{
         $method=Yii::$app->request->get('method');  
         $g=Yii::$app->request->get('g');  
  
-
+ 
         return $this->title($method.'接口的详情')->render($view,[            
             'class'=>$info['class'],
             'method'=>$method,

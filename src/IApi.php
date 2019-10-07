@@ -180,13 +180,19 @@ abstract class IApi extends DynamicModel{
         $list=explode("\n",$doc);
         foreach($list as $k=>$v){
             if(preg_match("/@return\s+(\S+)\s+(\S+)\s+(.+)/",$v,$mc)){
-                $ns[]=[
+                $returns[]=[
                     'type'=>$mc[1],
                     'field'=>$mc[2],
                     'description'=>$mc[3],
                 ];
             } 
+            if(preg_match("/@mark (.+)/",$v,$mc)){
+                $marks[]=$mc[1];
+            } 
         }
-        return $ns;
+        return [
+            'returns'=>$returns,
+            'marks'=>$marks,
+        ];
     }
 }
