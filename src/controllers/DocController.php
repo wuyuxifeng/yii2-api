@@ -43,7 +43,8 @@ class DocController extends \yii\web\Controller{
 	 * @return void
 	 */
 	function actionIndex(){                
-        return $this->title('首页')->render($this->module->overviewHtml);
+        $this->title('首页');
+        return parent::render($this->module->overviewHtml);
     }
  
     function actionGroup(){       
