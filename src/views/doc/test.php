@@ -53,8 +53,8 @@ $refs=$class->ref();
         <th style='width:200px'>示例值</th> 
     </tr>    
     <?php foreach($params as $field=>$val):?>
-    <tr class='tr-field tr-v' >   
-        <td class='field'><code><?=$field?></code></td>
+    <tr class='tr-field tr-v tr-<?=$field?>' >   
+        <td class='field td-<?=$field?>' ><code><?=$field?></code></td>
         <td>
             <input type="text" style='width:100%' class=input >
         </td>
@@ -98,14 +98,23 @@ $refs=$class->ref();
  
 <script>
 $(function(){
+    if($('.tr-token').length>0 ){
+        $('.tr-token .input').val('<?=$_COOKIE['test_token']?>')
+    }
+
     $('.btnstart').click(function(){
         var btnobj=$(this);
         btnobj.attr('disabled',true).append('<i class="glyphicon glyphicon-refresh"></i>');
         var data={};
+        var tokenObj=null;
         $('.tr-field').each(function(k,v){
             var field=$(v).find('.field').text();
             data[field]=$(v).find('.input').val();
+            if(field=='token'){
+                tokenObj=v;
+            }
         });
+       
         var apiurl=$('.apiurl').text(); 
         var method='<?=$method?>';
         var verbs='<?=$verbs?>';

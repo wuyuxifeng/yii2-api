@@ -106,6 +106,9 @@ class DocController extends \yii\web\Controller{
      */
     function actionDotest(){
         $data=$_REQUEST;     
+        if($data['data']['token']){
+            \setcookie('test_token',$data['data']['token'],time()+3600*24*30,'/');
+        }
         $start = \microtime(true);
         $curl = curl_init(true);
         curl_setopt($curl, CURLOPT_HEADER, 0);

@@ -27,8 +27,8 @@ class IndexController extends \yii\base\Controller{
 		IndexController::$moduleIns=$this->module;		
 		$handler=Yii::createObject($this->module->errorHandlerClass);	 
 		$handler->register();	
-		$method=Yii::$app->request->get('method',null);		
-		$v=Yii::$app->request->get('v',$this->module->defaultVersion);		
+		$method=Yii::$app->request->get('method',null);		 
+		$v=Yii::$app->request->get('v',$this->module->defaultVersion);	 
 		if($method===null){
 			throw new InvalidApiException('请传入方法');
 		}
