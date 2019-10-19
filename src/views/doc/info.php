@@ -77,7 +77,7 @@ $refs=$class->ref();
     <?php endforeach?>
 </table>
 <h3>返回字段</h3>
-<table class="table table-striped table-bordered table-condensed" style='width:50%'>
+<table class="table table-striped table-bordered table-condensed" style='width:70%'>
     <tr>
         <th>字段</th>
         <th>返回类型</th>
