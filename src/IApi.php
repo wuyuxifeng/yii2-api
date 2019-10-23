@@ -151,11 +151,12 @@ abstract class IApi extends DynamicModel{
                             'params'=>['range'=>explode('|',$i)]
                         ];  
                         continue;
-                    } 
+                    }  
                     $validates[]=$i;                    
                 }
             }        
 
+            
             foreach($validates as $params){
                 if(is_array($params)){                     
                     $validator = Validator::createValidator($params['validate'], $this, (array)$field,$params['params']);
@@ -164,6 +165,8 @@ abstract class IApi extends DynamicModel{
                 }  
                 $validator->skipOnEmpty=false;
                 $validator->skipOnError=false;
+                if($param['message'])
+                    $validator->message=$param['message']; 
                 $validators->append($validator); 
             }
         }       
