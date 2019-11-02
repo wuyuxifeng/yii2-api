@@ -44,7 +44,7 @@ $refs=$class->ref();
         <th>字段</th>
         <th>数据类型</th>
         <th>验证条件 <a href="<?=\yii\helpers\Url::to(['doc/index'])?>#validate">？</a></th>
-        <th>描述</th>
+        <th style='width:300px'>描述</th>
         <th style='width:30%'>示例值</th>
     </tr>
     
