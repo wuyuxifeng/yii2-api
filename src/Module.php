@@ -42,7 +42,7 @@ class Module extends \yii\base\Module implements BootstrapInterface{
     public $openAccess          =true; 
 
     //文档中心的 首页的模板
-    public $overviewHtml        ='index';
+    public $overviewHtml        ='@wuyuxifeng/api/views/doc/index';
 
     //文档中心的标题
     public $docTitle="接口文档中心";

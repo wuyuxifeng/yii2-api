@@ -43,7 +43,8 @@ class DocController extends \yii\web\Controller{
 	 * @return void
 	 */
 	function actionIndex(){                
-        return $this->title('首页')->render($this->module->overviewHtml);
+        $this->title('首页');
+        return parent::render($this->module->overviewHtml);
     }
  
     function actionGroup(){       
@@ -68,7 +69,7 @@ class DocController extends \yii\web\Controller{
         $method=Yii::$app->request->get('method');  
         $g=Yii::$app->request->get('g');  
  
-
+ 
         return $this->title($method.'接口的详情')->render($view,[            
             'class'=>$info['class'],
             'method'=>$method,
@@ -105,6 +106,9 @@ class DocController extends \yii\web\Controller{
      */
     function actionDotest(){
         $data=$_REQUEST;     
+        if($data['data']['token']){
+            \setcookie('test_token',$data['data']['token'],time()+3600*24*30,'/');
+        }
         $start = \microtime(true);
         $curl = curl_init(true);
         curl_setopt($curl, CURLOPT_HEADER, 0);

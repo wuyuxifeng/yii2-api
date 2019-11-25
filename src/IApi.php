@@ -62,11 +62,11 @@ abstract class IApi extends DynamicModel{
         }      
         $params=array_keys($this->params()?:[]);           
         parent::__construct($params);
-        if(Yii::$app->request->isPost && preg_match("/post/i",$this->verbs)){
-            $this->setAttributes(Yii::$app->request->bodyParams);
-        }else{
-            $this->setAttributes(Yii::$app->request->queryParams); 
-        }
+
+        $allparams=array_merge(Yii::$app->request->bodyParams,Yii::$app->request->queryParams);
+        
+        $this->setAttributes($allparams);
+        
         $validators = $this->createValidators();
         $this->validate();
         $error=$this->getFirstErrorString();
@@ -151,11 +151,12 @@ abstract class IApi extends DynamicModel{
                             'params'=>['range'=>explode('|',$i)]
                         ];  
                         continue;
-                    } 
+                    }  
                     $validates[]=$i;                    
                 }
             }        
 
+            
             foreach($validates as $params){
                 if(is_array($params)){                     
                     $validator = Validator::createValidator($params['validate'], $this, (array)$field,$params['params']);
@@ -164,6 +165,8 @@ abstract class IApi extends DynamicModel{
                 }  
                 $validator->skipOnEmpty=false;
                 $validator->skipOnError=false;
+                if($param['message'])
+                    $validator->message=$param['message']; 
                 $validators->append($validator); 
             }
         }       
@@ -181,14 +184,20 @@ abstract class IApi extends DynamicModel{
         $list=explode("\n",$doc);
         foreach($list as $k=>$v){
             if(preg_match("/@return\s+(\S+)\s+(\S+)\s+(.+)/",$v,$mc)){
-                $ns[]=[
+                $returns[]=[
                     'type'=>$mc[1],
                     'field'=>$mc[2],
                     'description'=>$mc[3],
                 ];
             } 
+            if(preg_match("/@mark (.+)/",$v,$mc)){
+                $marks[]=$mc[1];
+            } 
         }
-        return $ns;
+        return [
+            'returns'=>$returns,
+            'marks'=>$marks,
+        ];
     } 
 
     public function beforeHandle($attrs=[]){
