@@ -189,5 +189,12 @@ abstract class IApi extends DynamicModel{
             } 
         }
         return $ns;
+    } 
+
+    public function beforeHandle($attrs=[]){
+        return true;
+    }
+    public function afterHandle($return=null){
+        return $return;
     }
 }
