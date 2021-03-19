@@ -1,5 +1,4 @@
- <?php
- use Yii;  
+ <?php 
  use yii\helpers\Url;  
  use wuyuxifeng\api\Config;  
 $defaultVersion=Yii::$app->controller->module->defaultVersion;
