@@ -64,7 +64,6 @@ abstract class IApi extends DynamicModel{
         parent::__construct($params);
 
         $allparams=array_merge(Yii::$app->request->bodyParams,Yii::$app->request->queryParams);
-        
         $this->setAttributes($allparams);
         
         $validators = $this->createValidators();
@@ -151,12 +150,11 @@ abstract class IApi extends DynamicModel{
                             'params'=>['range'=>explode('|',$i)]
                         ];  
                         continue;
-                    }  
+                    } 
                     $validates[]=$i;                    
                 }
             }        
 
-            
             foreach($validates as $params){
                 if(is_array($params)){                     
                     $validator = Validator::createValidator($params['validate'], $this, (array)$field,$params['params']);
@@ -165,8 +163,6 @@ abstract class IApi extends DynamicModel{
                 }  
                 $validator->skipOnEmpty=false;
                 $validator->skipOnError=false;
-                if($param['message'])
-                    $validator->message=$param['message']; 
                 $validators->append($validator); 
             }
         }       
@@ -184,26 +180,41 @@ abstract class IApi extends DynamicModel{
         $list=explode("\n",$doc);
         foreach($list as $k=>$v){
             if(preg_match("/@return\s+(\S+)\s+(\S+)\s+(.+)/",$v,$mc)){
-                $returns[]=[
+                $ns[]=[
                     'type'=>$mc[1],
                     'field'=>$mc[2],
                     'description'=>$mc[3],
                 ];
             } 
-            if(preg_match("/@mark (.+)/",$v,$mc)){
-                $marks[]=$mc[1];
+
+            if(preg_match("/@code\s+(\d+)\s+(\S+)/",$v,$mcx)){
+                $codes[]=[
+                    'type'=>$mcx[1],
+                    'field'=>$mcx[2],
+                    'description'=>$mcx[3],
+                ];
             } 
         }
-        return [
-            'returns'=>$returns,
-            'marks'=>$marks,
-        ];
-    } 
-
-    public function beforeHandle($attrs=[]){
-        return true;
+        return $ns;
     }
-    public function afterHandle($return=null){
-        return $return;
+
+        /**
+     * 反射 接口的注释
+     *
+     * @return void
+     */
+    function refcode(){
+        $method = new \ReflectionMethod ($this,'handle');
+        $doc=$method->getDocComment();
+        $list=explode("\n",$doc);
+        foreach($list as $k=>$v){ 
+            if(preg_match("/@code\s+(\d+)\s+(\S+)/",$v,$mcx)){
+                $codes[]=[
+                    'code'=>$mcx[1], 
+                    'description'=>$mcx[2],
+                ];
+            } 
+        }
+        return $codes?:[];
     }
 }

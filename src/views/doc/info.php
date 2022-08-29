@@ -8,8 +8,8 @@ if($class->auth){
         'description'=>'登陆颁发的token',
     ];
 }
-$refs=$class->ref();
- 
+
+$codes=$class->refcode();
 // ksort($params);
 ?>
 <ol class="breadcrumb">
@@ -28,23 +28,13 @@ $refs=$class->ref();
 
  
 </p>
-
-<?php if($refs['marks']):?>
-<h3>备注说明</h3>
-    <div class="alert alert-warning">
-        <?php foreach($refs['marks'] as $item):?> 
-        <p> <?=$item?></p>
-        <?php endforeach?>
-    </div>
-<?php endif?>
-
 <h3>输入参数</h3>
 <table class="table table-striped table-bordered table-condensed">
     <tr>
         <th>字段</th>
         <th>数据类型</th>
         <th>验证条件 <a href="<?=\yii\helpers\Url::to(['doc/index'])?>#validate">？</a></th>
-        <th style='width:300px'>描述</th>
+        <th>描述</th>
         <th style='width:30%'>示例值</th>
     </tr>
     
@@ -77,13 +67,13 @@ $refs=$class->ref();
     <?php endforeach?>
 </table>
 <h3>返回字段</h3>
-<table class="table table-striped table-bordered table-condensed" style='width:70%'>
+<table class="table table-striped table-bordered table-condensed" style='width:60%'>
     <tr>
         <th>字段</th>
         <th>返回类型</th>
         <th>说明</th>  
     </tr>    
-    <?php foreach($refs['returns'] as $k=>$val):?>
+    <?php foreach($class->ref() as $k=>$val):?>
     <tr>   
         <td><code><?=$val['field']?></code></td>
         <td><?=$val['type']?></td>
@@ -91,6 +81,22 @@ $refs=$class->ref();
     </tr>
     <?php endforeach?>
 </table>
+<?php if(!empty($codes)):?>
+<h3>返回code</h3>
+<table class="table table-striped table-bordered table-condensed" style='width:60%'>
+    <tr>
+        <th>code</th> 
+        <th>说明</th>  
+    </tr>    
+    <?php foreach($codes as $k=>$val):?>
+    <tr>   
+        <td><code><?=$val['code']?></code></td>
+        <td><?=$val['description']?></td> 
+    </tr>
+    <?php endforeach?>
+</table>
+<?php endif?>
+
 <h3>返回结果示例JSON</h3>
 <pre><code  id=well ><?=$class->returnJson()?></code></pre>
  
