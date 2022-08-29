@@ -189,32 +189,17 @@ abstract class IApi extends DynamicModel{
 
             if(preg_match("/@code\s+(\d+)\s+(\S+)/",$v,$mcx)){
                 $codes[]=[
-                    'type'=>$mcx[1],
-                    'field'=>$mcx[2],
-                    'description'=>$mcx[3],
-                ];
-            } 
-        }
-        return $ns;
-    }
-
-        /**
-     * 反射 接口的注释
-     *
-     * @return void
-     */
-    function refcode(){
-        $method = new \ReflectionMethod ($this,'handle');
-        $doc=$method->getDocComment();
-        $list=explode("\n",$doc);
-        foreach($list as $k=>$v){ 
-            if(preg_match("/@code\s+(\d+)\s+(\S+)/",$v,$mcx)){
-                $codes[]=[
                     'code'=>$mcx[1], 
                     'description'=>$mcx[2],
                 ];
             } 
+
+            if(preg_match("/@mark\s+(\S+)/",$v,$mcv)){
+                $mark[]=$mcv[1];
+            } 
         }
-        return $codes?:[];
+        return [$ns,$codes,$mark];
     }
+
+  
 }

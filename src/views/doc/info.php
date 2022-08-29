@@ -9,7 +9,7 @@ if($class->auth){
     ];
 }
 
-$codes=$class->refcode();
+list($refs,$codes,$marks)=$class->ref();
 // ksort($params);
 ?>
 <ol class="breadcrumb">
@@ -28,6 +28,12 @@ $codes=$class->refcode();
 
  
 </p>
+
+<?php if(!empty($marks)):?>
+<h3>接口说明</h3>
+<?=join(';',$marks)?>
+<?php endif?>
+
 <h3>输入参数</h3>
 <table class="table table-striped table-bordered table-condensed">
     <tr>
@@ -66,6 +72,7 @@ $codes=$class->refcode();
     </tr>
     <?php endforeach?>
 </table>
+
 <h3>返回字段</h3>
 <table class="table table-striped table-bordered table-condensed" style='width:60%'>
     <tr>
@@ -73,7 +80,7 @@ $codes=$class->refcode();
         <th>返回类型</th>
         <th>说明</th>  
     </tr>    
-    <?php foreach($class->ref() as $k=>$val):?>
+    <?php foreach($refs as $k=>$val):?>
     <tr>   
         <td><code><?=$val['field']?></code></td>
         <td><?=$val['type']?></td>
@@ -81,6 +88,7 @@ $codes=$class->refcode();
     </tr>
     <?php endforeach?>
 </table>
+
 <?php if(!empty($codes)):?>
 <h3>返回code</h3>
 <table class="table table-striped table-bordered table-condensed" style='width:60%'>
