@@ -132,7 +132,7 @@ params() 示例如下：
 ```
 function params(){
     return [
-        'myfield'=>['type'=>'string','validate'=>'required,number,in:1|2|3','demo'=>'123','description'=>'描述'],
+        'myfield'=>['type'=>'string','validate'=>'required,number,in:1|2|3','demo'=>'123','description'=>'描述','message'=>'自定义报错消息'],
         'file1'=>['type'=>'string','validate'=>[
             'file'=>[
                 'extensions'=>'jpg,gif,png',
@@ -149,6 +149,7 @@ function params(){
 
 - key 为字段名
 - type： 类型，可以使用 string,boolean,int,float 对于输入不做任何强制校验,校验类型请使用validate
+- message: 自定义报错消息
 - validate: 验证规则，参阅 yii\validators下的验证器,多个验证器请使用逗号(,)分隔，现在支持:
     - required: 必填
     - trim: 清空输出参数的前后空格
