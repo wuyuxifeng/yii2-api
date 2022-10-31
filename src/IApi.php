@@ -163,6 +163,7 @@ abstract class IApi extends DynamicModel{
                 }  
                 $validator->skipOnEmpty=false;
                 $validator->skipOnError=false;
+                if(isset($param['message'])) $validator->message=$param['message'];      
                 $validators->append($validator); 
             }
         }       
