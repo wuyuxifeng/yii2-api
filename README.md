@@ -35,8 +35,19 @@ packagist.org : https://packagist.org/packages/wuyuxifeng/yii2-api
 'modules'=>[
     'myapi'=>[
         'class'=>'wuyuxifeng\api\Module',
-        'apiConfig'=>require(__DIR__ . '/apiConfig.php'),    		
-    ]
+        'apiConfig'=>require(__DIR__ . '/apiConfig.php'),    
+        'openAccess'=>false,
+        'autoScanNamespace'=>['book\api\v2'],
+        'authType'=>'header',
+        'builtInAuthTypes'=>[
+            'header'=>'api\HttpHeaderAuth',
+            'query'=> 'wuyuxifeng\api\QueryParamAuth',
+            'bearer'=>'yii\filters\auth\HttpBearerAuth'
+        ]
+        		
+    ],
+    	 
+
 ],
 'bootstrap' => ['myapi'], 
 'components	=>[
@@ -63,6 +74,17 @@ demo 访问 http://api.zzpan.net/api/doc
 - defaultVersion : 默认的版本号
 - overviewHtml： 文档页面overview的模板
 - docTitle：     文档中心的标题
+- autoScanNamespace: 如果没有在apiConfig显示声明,将会自动扫描默认命名空间,扫描规则为:
+    - 数组,从前往后扫描,扫描到即停止;所以最新版本请配置到最前面
+    ```
+    'autoScanNamespace'=>['book\api\v2','book\api\v1']
+    ```
+    - 接口名称 myapi.html?method=user.test ,针对以上示例配置将会依次检测类
+        -   \book\api\v2\user\Test::class
+        -   \book\api\v1\user\Test::class
+    - 接口版本myapi.html?v=v1,在进入自动扫描命名空间,将不会起作用
+    - 默认为空,则不开启自动扫描
+    
 - responseClass： 响应的处理类， 如果想实现输出xml格式，请继承wuyuxifeng\api\Response重写render方法,配置即可
 - errorHandlerClass： 异常处理类，如果想实现默认的错误code不是500，而是 0，请重写该类，配置即可
 - openAccess:  是否开放访问文档中心，默认true表示开放。如果必须后台登陆之后才能访问请设置为false,继承wuyuxifeng\api\Module 重写checkAccess()方法，demo请看 wuyuxifeng\demo\Module

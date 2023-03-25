@@ -47,6 +47,13 @@ class Module extends \yii\base\Module implements BootstrapInterface{
     //文档中心的标题
     public $docTitle="接口文档中心";
 
+    /**
+     * 如果没有在apiConfig显示声明,将会自动扫描默认命名空间
+     *
+     * @var array
+     */
+    public $autoScanNamespace=[];
+
    
  
     /**
@@ -118,7 +125,7 @@ class Module extends \yii\base\Module implements BootstrapInterface{
  
 
     private $_response;
-    public function getResponse(){  
+    public function getResponse(){          
         if($this->_response) return $this->_response;
         $this->_response=Yii::createObject($this->responseClass);
         return $this->_response;

@@ -36,9 +36,24 @@ class IndexController extends \yii\base\Controller{
 		if(!isset($apis[$v])){
 			throw new InvalidApiException('版本号不存在');
 		} 
+
 		if(!isset($apis[$v][$method])){
+            if(empty($this->module->autoScanNamespace)) throw new InvalidApiException('找不到API:'.$method);
+            $ms=explode('.',$method);
+            $ms[count($ms)-1]=ucfirst(end($ms));
+            $ms=join('\\',$ms);
+            foreach($this->module->autoScanNamespace as $item){
+                $path=$item.'\\'.$ms;
+                if(class_exists($path)){
+                    $this->clazz=Yii::createObject($path);
+                    if(!$this->clazz instanceof IApi) throw new InvalidApiException('这不是一个IApi的实例');
+                    return true;                    
+                } 
+            } 
 			throw new InvalidApiException('找不到API:'.$method);
 		}
+
+
 		$classz=$apis[$v][$method];
 		if(is_string($classz)){
 			$classz=['class'=>$classz];
