@@ -107,12 +107,18 @@ demo 访问 http://api.zzpan.net/api/doc
 ### api配置
 ```
 // apiConfig.php  ,可以参阅demo文件  wuyuxifeng\demo\apiConfig
+// 分组可以是一个字符串,也支持数组配置;对于数组,且没有显示声明接口,将会自动扫描 autoScanNamespace命名空间;eg:myapi.html?method=book.test ,将会检测 \book\api\Test::class 是否存在;
+//该配置优先于module的autoScanNamespace配置
 return [    
     'v1'=>[		    
-        'user'      => '用户',  //key 不含有.符号的，用来分类
+        'user'      => '用户',  //key 不含有.符号的，用来分类/分组
         'user.get'  => ['class'=>'wuyuxifeng\demo\v1\user\Get','auth'=>true], 
         'user.get2' => 'wuyuxifeng\demo\v1\user\Get', //等同['class'=>'wuyuxifeng\demo\v1\user\Get']
         'user.get3' => \wuyuxifeng\demo\v1\user\Get::class,  
+        'book'      =>[
+            'name'=>'分组名称',
+            'autoScanNamespace'=>'book\api', \\扫描命名空间
+        ]
     ],
     'v2'=>[
         'user'      =>'用户',
@@ -121,6 +127,7 @@ return [
     ]
 ];
 ```
+
 每个接口都有如下选项：
 
 - class: 类的路径

@@ -23,7 +23,11 @@ class Config extends Component{
         foreach($list as $method=>$params){
             list($group)=explode('.',$method);
             $groups[$group]=$list[$group]?:$group;
+            if(is_array($groups[$group])){
+                $groups[$group]=$groups[$group]['name'];
+            }
         }    
+         
         return $groups;
     }
     /**
@@ -34,15 +38,20 @@ class Config extends Component{
     public static function getActiveGroupList(){
         $g=Yii::$app->request->get('g');
         $list=Config::getActiveGroupCfg();
+ 
        
-        $gname=$list[$g]?:$g;
+        $gname=$list[$g]?:$g;        
         unset($list[$g]);
+        // dump($gname);
+
         foreach($list as $method=>$params){
             list($group)=explode('.',$method);
             if($group!=$g){
                 unset($list[$method]);
             }           
         }
+         
+        
         $nlist=[];
         foreach($list as $method=>$params){
             if(is_string($params)){

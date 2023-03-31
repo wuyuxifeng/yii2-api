@@ -37,9 +37,24 @@ class IndexController extends \yii\base\Controller{
 			throw new InvalidApiException('版本号不存在');
 		} 
 
-		if(!isset($apis[$v][$method])){
+		$methodArr=explode('.',$method);
+		if(!isset($apis[$v][$method])){ 
+			//接口模块级别查找
+			$cate=$apis[$v][current($methodArr)];
+			if(isset($cate['autoScanNamespace'])){
+				$findClazz=array_slice($methodArr,1,count($methodArr));
+				$findClazz[count($findClazz)-1]=ucfirst(end($findClazz));
+				$findClazz=$cate['autoScanNamespace'].'\\'.join('\\',$findClazz);
+				if(class_exists($findClazz)){
+                    $this->clazz=Yii::createObject($findClazz);
+                    if(!$this->clazz instanceof IApi) throw new InvalidApiException('这不是一个IApi的实例');
+                    return true;                    
+                }  
+			}			
+			
+			//模块配置查找
             if(empty($this->module->autoScanNamespace)) throw new InvalidApiException('找不到API:'.$method);
-            $ms=explode('.',$method);
+            $ms=$methodArr;
             $ms[count($ms)-1]=ucfirst(end($ms));
             $ms=join('\\',$ms);
             foreach($this->module->autoScanNamespace as $item){
