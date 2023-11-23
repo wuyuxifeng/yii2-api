@@ -43,7 +43,7 @@ class IndexController extends \yii\base\Controller{
 			$cate=$apis[$v][current($methodArr)];
 			if(isset($cate['autoScanNamespace'])){
 				$findClazz=array_slice($methodArr,1,count($methodArr));
-				$findClazz[count($findClazz)-1]=ucfirst(end($findClazz));
+				$findClazz[count($findClazz)-1]=\yii\helpers\Inflector::camelize(end($findClazz));
 				$findClazz=$cate['autoScanNamespace'].'\\'.join('\\',$findClazz);
 				if(class_exists($findClazz)){
                     $this->clazz=Yii::createObject($findClazz);

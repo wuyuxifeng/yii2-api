@@ -64,6 +64,10 @@ abstract class IApi extends DynamicModel{
         parent::__construct($params);
 
         $allparams=array_merge(Yii::$app->request->bodyParams,Yii::$app->request->queryParams);
+        if($_SERVER['CONTENT_TYPE']=='application/json'){
+            $allparams=json_decode(file_get_contents('php://input'),true);
+            $allparams=array_merge($allparams,Yii::$app->request->queryParams);
+        }
         $this->setAttributes($allparams);
         
         $validators = $this->createValidators();
